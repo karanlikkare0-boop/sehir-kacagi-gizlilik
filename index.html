@@ -6,15 +6,19 @@
 <title>Gizlilik Politikası – Şehir Kaçağı | Privacy Policy – Sehir Kacagi</title>
 <meta name="robots" content="index,follow">
 <!--
-  Şehir Kaçağı (com.meliobtr.sokakkacagi) gizlilik politikası, 8 Aralık 2026. TASLAK: yayınlanmadı.
+  Şehir Kaçağı (com.meliobtr.sokakkacagi) gizlilik politikası. 9 Aralık 2026: 0.19.0 için güncellendi
+  (Firebase anonim giriş + Firestore, AdMob ödüllü reklamlar, sohbet, arkadaşlar, kasaba, PvP, sıralama).
   Stil: Midnight Match gizlilik sayfasından (https://midnight-match-3f424.web.app/gizlilik/) alındı.
   Posta adresi yok (kullanıcı isteği). Veri iddiaları koddan kontrol edildi (8 Aralık 2026):
   - Yerel kayıt PlayerPrefs: ad, altın, rekor, karakter, görünüm (ten/saç), kıyafet, dil, ses/müzik, hesap durumu, Google Play Games görünen adı.
-  - İki kişilik mod: genel MQTT sunucuları (shiftr.io, EMQX, HiveMQ; son yedek şifresiz mqtt://…:1883). Gönderilen: oyuncu adı, karakter, kıyafet, görünüm, konum/şerit, skor, altın, hız.
+  - İki kişilik mod: genel MQTT sunucuları (shiftr.io, EMQX, HiveMQ; üçü de TLS, şifresiz yedek vc17'de kaldırıldı). Gönderilen: oyuncu adı, karakter, kıyafet, görünüm, konum/şerit, skor, altın, hız.
   - Google Play Games v2: yalnız giriş + görünen ad (yerelde saklanır).
   - İzinler (launcher release birleşik manifest, 14:14): INTERNET, ACCESS_NETWORK_STATE, com.android.vending.BILLING (şablondan gelen com.unity.purchasing; oyunda satın alma kodu yok), uygulama içi DYNAMIC_RECEIVER izni.
   - Unity Analytics / Ads / Purchasing / Insights / Cloud Diagnostics: kapalı.
-  Yakında gelecek özellikler (sohbet, PvP, arkadaşlar, sıralama, kasaba) için beyan şimdiden yazıldı; sunucu seçimi (ör. Firebase) henüz kullanıcı kararı bekliyor.
+  0.19.0 kontrolü (9 Aralık 2026): vc24 APK izinleri INTERNET, ACCESS_NETWORK_STATE, AD_ID, ACCESS_ADSERVICES_*,
+  READ_GSERVICES, WAKE_LOCK, FOREGROUND_SERVICE (BILLING yok). MQTT ayarları yalnız wss/mqtts. Sohbet, arkadaş durumu,
+  davet ve kasaba varlık/hareket verisi MQTT üzerinden; şikâyetler, arkadaş listesi/istekleri/engeller, elmas, soygun
+  kayıtları, PvP maçları ve sıralama Firestore'da (firebase/firestore.rules).
 -->
 <style>
   :root{--bg:#0f0a1e;--fg:#ece6fa;--mut:#b8abd6;--acc:#e9c46a;--card:#1a1233;--line:#3a2d63}
@@ -50,7 +54,7 @@
 
 <h1>Gizlilik Politikası</h1>
 <p class="mut"><strong>Şehir Kaçağı</strong> (paket adı: com.meliobtr.sokakkacagi)<br>
-Son güncelleme: 8 Aralık 2026</p>
+Son güncelleme: 9 Aralık 2026</p>
 
 <p>Bu politika, <strong>BTR Studio</strong> (“biz”) tarafından geliştirilen Şehir Kaçağı oyununda hangi verilerin işlendiğini, neden işlendiğini, nerede tutulduğunu ve haklarını açıklar. Oyun 13 yaş ve üzeri oyuncular içindir.</p>
 
@@ -62,7 +66,7 @@ Son güncelleme: 8 Aralık 2026</p>
   <li><a href="#tr-yerel">Cihazında saklanan veriler</a></li>
   <li><a href="#tr-giris">Google Play Games ile giriş</a></li>
   <li><a href="#tr-iki">İki kişilik mod ve genel MQTT sunucuları</a></li>
-  <li><a href="#tr-yakinda">Yakında: sohbet, PvP, arkadaşlar, sıralama, kasaba</a></li>
+  <li><a href="#tr-cevrimici">Çevrimiçi özellikler: bulut kaydı, sohbet, arkadaşlar, kasaba, PvP ve sıralama</a></li>
   <li><a href="#tr-ucuncu">Üçüncü taraf hizmetler</a></li>
   <li><a href="#tr-izinler">İzinler, reklam ve satın alma</a></li>
   <li><a href="#tr-saklama">Saklama süreleri</a></li>
@@ -81,10 +85,10 @@ Son güncelleme: 8 Aralık 2026</p>
 
 <h2 id="tr-ozet">2. Kısaca</h2>
 <ul>
-  <li>Oyun kendi sunucumuzu kullanmaz. Karakterin, görünümün, altının ve rekorun <strong>yalnızca telefonunda</strong> saklanır.</li>
+  <li>Kendi sunucumuzu işletmeyiz. Karakterin, görünümün, altının ve rekorun telefonunda saklanır. Çevrimiçi özellikler için rastgele bir kullanıcı kimliği oluşturulur; elmasların, kupaların ve sıralama skorların gibi oyun ilerlemen <strong>Google Firebase</strong>’de tutulur (bölüm 6).</li>
   <li>E-posta adresi, telefon numarası, gerçek ad, doğum tarihi, rehber, fotoğraf, mikrofon ya da konum (GPS) <strong>istemeyiz ve toplamayız</strong>.</li>
-  <li><strong>Reklam yok</strong>, <strong>uygulama içi satın alma yok</strong>. Oyunda kendi analiz ya da çökme raporlama aracımız yok.</li>
-  <li>Veriler yalnızca iki durumda telefonundan çıkar: <strong>iki kişilik modu</strong> kullanırsan (oda koduyla) ve isteğe bağlı <strong>Google Play Games ile giriş</strong> yaparsan.</li>
+  <li>Oyunda <strong>isteğe bağlı ödüllü reklamlar</strong> (Google AdMob) vardır; <strong>uygulama içi satın alma yoktur</strong>. Oyunda kendi analiz ya da çökme raporlama aracımız yok.</li>
+  <li>Veriler şu durumlarda telefonundan çıkar: <strong>iki kişilik modu</strong> kullanırsan (oda koduyla), isteğe bağlı <strong>Google Play Games ile giriş</strong> yaparsan, bulut kaydı, <strong>sohbet</strong>, <strong>arkadaşlar</strong>, <strong>PvP ve sıralama</strong> ya da <strong>kasabayı</strong> kullanırsan ve reklam gösterilirse.</li>
 </ul>
 
 <h2 id="tr-yerel">3. Cihazında saklanan veriler</h2>
@@ -93,7 +97,9 @@ Son güncelleme: 8 Aralık 2026</p>
 <tr><th>Veri</th><th>Ne için</th></tr>
 <tr><td>Seçtiğin oyuncu adı</td><td>Lobide ve iki kişilik modda seni göstermek. Gerçek adını yazmak zorunda değilsin; yazmamanı öneririz.</td></tr>
 <tr><td>Karakter seçimi (erkek / kadın), ten rengi, saç rengi, saç şekli, kıyafet seçimleri</td><td>Karakterini oluşturmak ve gardırop seçimlerini hatırlamak</td></tr>
-<tr><td>Altın, rekor, seçili harita ve mod</td><td>İlerlemeni korumak</td></tr>
+<tr><td>Altın, elmas, rekor, kupalar, görev ve soygun durumu, seçili harita ve mod</td><td>İlerlemeni korumak (bulut kopyası bölüm 6’da)</td></tr>
+<tr><td>Sohbette bu oturumda aldığın son 150 mesaj, susturduğun ve engellediğin oyuncular, sohbet açık/kapalı ayarı</td><td>Sohbet geçmişini oturum boyunca göstermek ve sohbet tercihlerini hatırlamak</td></tr>
+<tr><td>Arkadaş listesinin ve isteklerin yerel kopyası, “Çevrimiçi görün” ayarı</td><td>Arkadaş listesini hızlı göstermek ve çevrimiçi görünürlük tercihini hatırlamak</td></tr>
 <tr><td>Dil, ses ve müzik ayarları, ilk açılış akışının tamamlandığı bilgisi</td><td>Ayarlarını hatırlamak</td></tr>
 <tr><td>Hesap durumu (misafir ya da Google Play Games) ve Google Play Games görünen adı</td><td>Ayarlarda hangi hesapla girdiğini göstermek</td></tr>
 </table>
@@ -123,42 +129,79 @@ Son güncelleme: 8 Aralık 2026</p>
 <ul>
   <li>Bu veriler <strong>arkadaşının telefonuna</strong> ve veriyi ileten <strong>genel MQTT sunucusuna</strong> ulaşır. Bu sunucular herkese açıktır: oda kodunu bilen başka biri aynı konuya abone olup iletilen oyun verisini görebilir. Bu yüzden <strong>gerçek adını kullanma</strong> ve oda kodunu yalnızca oynamak istediğin kişiyle paylaş.</li>
   <li>Sunucuya bağlanırken <strong>IP adresin</strong> sunucu işletmecisine görünür. IP adresinden yaklaşık konum (şehir/bölge düzeyi) çıkarılabilir. GPS ya da kesin konum toplanmaz.</li>
-  <li>Bağlantı öncelikle şifreli (WSS/MQTTS) kurulur. Şifreli sunuculara ulaşılamazsa oyun son çare olarak <strong>şifresiz</strong> bir yedek bağlantı (MQTT, 1883 portu) kullanabilir; bu durumda iletilen oyun verisi şifrelenmeden taşınır.</li>
+  <li>Bağlantı her zaman <strong>şifreli</strong> kurulur (WSS/MQTTS, TLS). Oyun şifresiz bağlantı kullanmaz; sertifikası doğrulanamayan bir sunucuya bağlanmaz, sıradaki şifreli sunucuyu dener.</li>
   <li>İki kişilik modu kullanmazsan bu veri aktarımı olmaz.</li>
 </ul>
 
-<h2 id="tr-yakinda">6. Yakında: sohbet, PvP, arkadaşlar, sıralama, kasaba</h2>
-<p>Aşağıdaki özellikler <strong>henüz oyunda yoktur</strong> ve sonraki sürümlerde gelecektir. Geldiklerinde hangi verilerin işleneceğini şimdiden açıklıyoruz; özellikler yayına girmeden önce bu bölümü güncelleyeceğiz.</p>
+<h2 id="tr-cevrimici">6. Çevrimiçi özellikler: bulut kaydı, sohbet, arkadaşlar, kasaba, PvP ve sıralama</h2>
+<p>Sohbet, PvP, arkadaşlar, sıralama ve kasaba 0.19.0 sürümüyle oyunda. Bu özellikler internet bağlantısı ister. Aşağıda her birinin hangi verileri işlediği anlatılıyor.</p>
+
+<h3>Anonim kullanıcı kimliği ve bulut kaydı (Google Firebase)</h3>
 <ul>
-  <li><strong>Dünya sohbeti ve fısıltı:</strong> Yazdığın mesajlar, oyuncu adın ve gönderim zamanı sohbeti çalıştırmak ve denetlemek için işlenir. Dünya sohbetindeki mesajları lobideki/kasabadaki diğer oyuncular görür; fısıltıyı yalnızca iki taraf görür. Küfür filtresi, oyuncu engelleme ve şikâyet etme seçenekleri olacak.</li>
-  <li><strong>PvP, kupa ve ranklar:</strong> Kupa sayın, rankın ve maç sonuçların eşleşme ve sıralama için işlenir. Rakip bulunamazsa bilgisayar kontrollü bir rakip (bot) gelir.</li>
-  <li><strong>Arkadaşlar:</strong> Arkadaş listen, arkadaşlık isteklerin ve çevrimiçi durumun işlenir.</li>
-  <li><strong>Sıralama:</strong> Oyuncu adın, kupa sayın ve rankın diğer oyunculara gösterilir.</li>
-  <li><strong>Kasaba:</strong> Karakterinin kasabadaki konumu ve görünümü oradaki diğer oyunculara gösterilir.</li>
+  <li>Çevrimiçi özellikler için oyun, sen bir hesap oluşturmadan <strong>Firebase Anonymous Auth</strong> (Google) ile rastgele bir <strong>kullanıcı kimliği</strong> oluşturur. Bu kimlik e-posta adresi, telefon numarası ya da gerçek ad içermez.</li>
+  <li>Bu kimliğe bağlı olarak <strong>Google Firebase Firestore</strong>’da şunlar saklanır: oyuncu adın (takma adın), rütben, kupa sayın, elmas bakiyen, soygun ödülü kayıtların (hangi gün/hafta, ödül, toplanan ganimet, mesafe, ortağın arkadaş, eşleşen oyuncu ya da bot olduğu), günlük görev ödülü kayıtların ve PvP maç kayıtların (sonuç, kupa değişimi, mesafe, rakibin oyuncu ya da bot olduğu).</li>
+  <li>Sıralama tablosu için oyuncu adın, kupa sayın (haftalık ve tüm zamanlar) ve en iyi mesafen Firestore’da herkese açık bir sıralama satırında tutulur ve diğer oyunculara gösterilir.</li>
+  <li>Firebase’i Google işletir; veriler Google’ın sunucularında saklanır. Bkz. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik bilgileri</a>.</li>
 </ul>
-<p>Sohbette, oyuncu adında ya da profilinde gerçek adını, telefon numaranı, adresini ya da başka kişisel bilgini yazma. Çevrimiçi özelliklerin verilerini nerede tutacağımız (örneğin ücretsiz bir bulut veritabanı) henüz kesinleşmedi; kesinleşince bu bölümde yazacağız.</p>
+
+<h3>Lobi ve kasaba sohbeti (dünya sohbeti ve fısıltı)</h3>
+<ul>
+  <li>Sohbet mesajının metni, mesaj kimliği, kullanıcı kimliğin, oyuncu adın, rütben, dilin, gönderim zamanı ve (fısıltıda) alıcının kimliği ile adı, bizim işletmediğimiz <strong>ücretsiz ve herkese açık MQTT mesaj sunucuları</strong> (shiftr.io, EMQX, HiveMQ) üzerinden iletilir. Bağlantı <strong>aktarım sırasında TLS ile şifrelenir</strong>.</li>
+  <li>Sohbet mesajları <strong>bizim sunucularımızda saklanmaz</strong> ve MQTT sunucularında kalıcı (retained) mesaj olarak tutulmaz. Telefonun yalnızca o oturumda aldığın son 150 mesajı tutar.</li>
+  <li>Dünya sohbetindeki mesajları sohbete bağlı diğer oyuncular görür. Fısıltıyı yalnızca iki taraf görür; ancak <strong>fısıltılar uçtan uca şifreli değildir</strong>.</li>
+  <li>Sunucular herkese açık olduğu için aynı sohbet kanalına bağlanan biri iletilen mesajları görebilir. Sohbette gerçek adını, telefon numaranı, adresini ya da başka kişisel bilgini yazma.</li>
+  <li>Bir mesajı şikâyet edersen şikâyet, denetim (moderasyon) amacıyla <strong>Firestore</strong>’da saklanır: şikâyet edenin kimliği, şikâyet edilenin kimliği ve adı, mesaj metni, zaman ve dil. Şikâyetlere geliştirici bakar.</li>
+  <li>Kuralları ihlal eden ve sohbetten uzaklaştırılan (yasaklanan) oyuncuların kimlikleri Firestore’daki yasak listesinde tutulur. Yasaklı oyuncular mesaj gönderemez ve mesajları diğer oyunculardan gizlenir.</li>
+  <li><strong>Türkçe ve İngilizce küfür filtresi</strong> vardır; farklı yazımları da yakalar. Linkler ve telefon numaraları gizlenir.</li>
+  <li>Bir oyuncuyu 24 saat susturabilir ya da kalıcı olarak engelleyebilirsin; bu tercihler telefonunda tutulur. Sohbeti Ayarlar’dan tamamen kapatabilirsin.</li>
+</ul>
+
+<h3>Arkadaşlar</h3>
+<ul>
+  <li><strong>Arkadaş listen</strong> (arkadaşın kimliği, adı ve arkadaş olma tarihi), <strong>arkadaşlık isteklerin</strong> (gönderenin kimliği, adı ve rütbesi) ve <strong>engellediğin oyuncuların kimlikleri</strong> <strong>Firestore</strong>’da saklanır. Arkadaş listeni ve istekleri yalnızca sen ve ilgili arkadaşın görebilir.</li>
+  <li><strong>Çevrimiçi durumun</strong> ve <strong>son görülme zamanın</strong>, oyuncu kimliğin, adın ve rütbenle birlikte genel MQTT sunucularında durum (presence) mesajı olarak yayınlanır ve arkadaşlarına gösterilir. İki kişilik koşu davetleri de MQTT üzerinden gider.</li>
+  <li>Ayarlar’daki <strong>Çevrimiçi görün</strong> seçeneğini kapatırsan durumun “gizli” olarak yayınlanır ve arkadaşların seni çevrimiçi görmez.</li>
+</ul>
+
+<h3>Kasaba</h3>
+<ul>
+  <li>Kasabadayken <strong>kullanıcı kimliğin, adın, rütben, görünümün (karakter ve kıyafet), bulunduğun kasaba kopyasının numarası ve konumun</strong>, aynı kasaba kopyasındaki diğer oyuncularla genel MQTT sunucuları üzerinden paylaşılır.</li>
+  <li>Kasabadan çıkınca bu bilgiler temizlenir: kasaba varlık mesajı boşaltılır, bağlantı koparsa da sunucu bunu otomatik yapar.</li>
+</ul>
+
+<h3>PvP, soygun ve botlar</h3>
+<ul>
+  <li>PvP’de kupa sayın, rütben ve maç sonuçların eşleşme ve sıralama için işlenir.</li>
+  <li>PvP’de uygun rakip, soygunda uygun ortak bulunamazsa oyun seni <strong>bot rakip ya da bot ortak</strong> ile eşleştirebilir. Bot, bilgisayar tarafından kontrol edilen bir karakterdir; bunun için ek veri toplanmaz.</li>
+</ul>
 
 <h2 id="tr-ucuncu">7. Üçüncü taraf hizmetler</h2>
 <ul>
   <li><strong>Google Play Games Hizmetleri</strong> (yalnızca giriş yaparsan): giriş ve oyuncu görünen adı. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
-  <li><strong>Genel MQTT sunucuları</strong> (yalnızca iki kişilik mod): shiftr.io, EMQX, HiveMQ. Veriyi iki telefon arasında iletirler; sunucu işletmecileri IP adresini ve iletilen oyun verisini görebilir.</li>
+  <li><strong>Google Firebase</strong> (Anonymous Auth ve Firestore): rastgele kullanıcı kimliği, bulut kaydı (elmas, soygun ve görev kayıtları), PvP maçları ve sıralama, şikâyetler ve sohbet yasak listesi, arkadaş listesi, istekler ve engeller. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik bilgileri</a></li>
+  <li><strong>Google AdMob</strong> (ödüllü reklamlar ve UMP onay ekranı): reklam kimliği, reklam ve analiz verileri, tanılama verileri. <a href="https://policies.google.com/technologies/ads">Google reklamlar hakkında</a></li>
+  <li><strong>Genel MQTT sunucuları</strong> (iki kişilik mod, sohbet, arkadaş durumu ve davetler, kasaba): shiftr.io, EMQX, HiveMQ. Veriyi oyuncular arasında iletirler; sunucu işletmecileri IP adresini ve iletilen veriyi görebilir.</li>
   <li><strong>Google Play:</strong> Oyunu indirmen ve güncellemen Google Play üzerinden olur; Google’ın kendi politikası geçerlidir.</li>
   <li>Bunların dışında verilerini reklam ya da pazarlama amacıyla satmıyor ve başka şirketlerle paylaşmıyoruz.</li>
 </ul>
 
 <h2 id="tr-izinler">8. İzinler, reklam ve satın alma</h2>
 <ul>
-  <li><strong>İzinler:</strong> internet erişimi ve ağ durumu. Konum, kamera, mikrofon, rehber ya da depolama izni istenmez.</li>
-  <li>Uygulama, Android sisteminin eklediği Google Play faturalandırma (BILLING) iznini içerir; ancak oyunda <strong>satın alma yoktur</strong> ve bu izin kullanılmaz.</li>
-  <li><strong>Reklam yok.</strong> Reklam kimliği kullanılmaz.</li>
+  <li><strong>İzinler:</strong> internet erişimi, ağ durumu ve reklam kimliği (AD_ID ve Google reklam hizmetleri izinleri). Konum, kamera, mikrofon, rehber ya da depolama izni istenmez.</li>
+  <li><strong>Reklamlar:</strong> Oyunda <strong>Google AdMob</strong> ile gösterilen <strong>isteğe bağlı ödüllü reklamlar</strong> vardır; örneğin tek kişilik koşuda yakalandığında reklam izleyerek devam edebilirsin. Reklamdan önce, gerektiğinde Google’ın <strong>UMP (User Messaging Platform)</strong> onay ekranı gösterilir ve reklam tercihlerini buradan belirleyebilirsin.</li>
+  <li><strong>Reklam kimliği</strong> reklam göstermek ve ölçmek (reklam ve analiz) için kullanılır. AdMob ayrıca reklamların çalışması ve güvenliği için <strong>tanılama verileri</strong> (örneğin cihaz ve uygulama bilgileri, reklam etkileşimleri) toplayabilir. AdMob’un veri işleme biçimi Google’ın gizlilik politikasına tabidir.</li>
+  <li><strong>Uygulama içi satın alma yoktur.</strong></li>
 </ul>
 
 <h2 id="tr-saklama">9. Saklama süreleri</h2>
 <div class="scroll">
 <table>
 <tr><th>Veri</th><th>Süre</th></tr>
-<tr><td>Telefonundaki oyun verisi (ad, görünüm, altın, rekor, ayarlar)</td><td>Sen silene, ilerlemeyi sıfırlayana ya da uygulamayı kaldırana kadar</td></tr>
-<tr><td>İki kişilik moddaki oyun verisi</td><td>Bizde saklanmaz. Genel MQTT sunucularındaki kopyalar o sunucuların kendi kurallarına göre tutulur; oda durumu mesajı sunucuda bir süre kalabilir.</td></tr>
+<tr><td>Telefonundaki oyun verisi (ad, görünüm, altın, elmas, rekor, ayarlar, sohbet oturumu)</td><td>Sen silene, ilerlemeyi sıfırlayana ya da uygulamayı kaldırana kadar. Oturumdaki sohbet mesajları oyun kapanınca silinir.</td></tr>
+<tr><td>Firebase Firestore’daki bulut kaydı, PvP maçları ve sıralama satırı, arkadaş listesi, istekler ve engeller</td><td>Silinmesini isteyene ya da hizmet sona erene kadar. Arkadaşlıktan çıkardığında o arkadaşlık kaydı, bir isteği reddettiğinde ya da iptal ettiğinde o istek silinir.</td></tr>
+<tr><td>Şikâyet edilen sohbet mesajları ve sohbet yasak listesi (Firestore)</td><td>Denetim için gerektiği süre boyunca</td></tr>
+<tr><td>İki kişilik mod, sohbet, arkadaş durumu ve davetler, kasaba verisi (genel MQTT sunucuları)</td><td>Bizde saklanmaz. Genel MQTT sunucularındaki kopyalar o sunucuların kendi kurallarına göre tutulur; oda durumu, arkadaşların çevrimiçi durumu ve kasaba varlık mesajı gibi kalıcı (retained) durum mesajları değiştirilene ya da boşaltılana kadar sunucuda kalabilir.</td></tr>
+<tr><td>Reklam verileri (AdMob)</td><td>Google’ın politikasına göre; bizde saklanmaz</td></tr>
 <tr><td>Google Play Games verisi</td><td>Google’ın politikasına göre; bizde saklanmaz</td></tr>
 <tr><td>Bize gönderdiğin destek e-postaları</td><td>Talebini çözmek için gereken süre boyunca</td></tr>
 </table>
@@ -166,25 +209,25 @@ Son güncelleme: 8 Aralık 2026</p>
 
 <h2 id="tr-silme">10. Verilerini silme</h2>
 <div class="box">
-<p>Oyun verilerin telefonunda tutulduğu için kendin silebilirsin:</p>
+<p>Telefonundaki oyun verilerini kendin silebilirsin:</p>
 <ul>
   <li>Oyun içinde: sol üstteki <strong>dişli (Ayarlar) &gt; İlerlemeyi sıfırla</strong>.</li>
   <li>Telefon ayarlarından: <strong>Ayarlar &gt; Uygulamalar &gt; Şehir Kaçağı &gt; Depolama &gt; Verileri temizle</strong>, ya da uygulamayı kaldır.</li>
 </ul>
-<p>Hesabınla ilgili bir talebin olursa <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yazabilirsin. Google Play Games profilindeki verileri Google hesabından ya da Play Games uygulamasından yönetebilirsin.</p>
+<p><strong>Sunucularımızda (Firebase) saklanan verilerin</strong> (kullanıcı kimliğin, bulut kaydın, sıralama satırın, arkadaş listen, şikâyet kayıtların) silinmesi için <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yaz. Oyun içindeki “İlerlemeyi sıfırla” yalnızca telefonundaki verileri siler; buluttaki veriler bu işlemle silinmez. Google Play Games profilindeki verileri Google hesabından ya da Play Games uygulamasından, reklam kimliğini Android ayarlarından (Gizlilik &gt; Reklamlar) yönetebilirsin.</p>
 </div>
 
 <h2 id="tr-cocuklar">11. Çocuklar</h2>
 <p>Oyun <strong>13 yaş ve üzeri</strong> oyuncular içindir ve çocuklara yönelik değildir. <strong>Doğum tarihini ya da yaşını toplamayız.</strong> 13 yaşından küçük bir çocuğa ait kişisel veri aldığımızı öğrenirsek bu veriyi sileriz. Ebeveynsen ve çocuğunun oynadığını düşünüyorsan <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yaz. Bazı ülkelerde dijital rıza yaşı 13’ten yüksektir; o ülkelerde ebeveyn izni gerekir.</p>
 
 <h2 id="tr-guvenlik">12. Güvenlik ve yurt dışına aktarım</h2>
-<p>Oyun verilerinin çoğu telefonundan çıkmaz. İki kişilik modda veriler öncelikle şifreli bağlantıyla (WSS/MQTTS) iletilir; bölüm 5’te anlatılan şifresiz yedek bağlantı ve herkese açık sunucu durumu orada açıklanmıştır. Google Play Games bağlantıları Google tarafından şifrelenir. Bu hizmetlerin sunucuları Türkiye dışında olabilir; bu nedenle verilerin yurt dışına aktarılması söz konusu olabilir. Hiçbir sistem tamamen güvenli değildir.</p>
+<p>Telefonundaki oyun verileri telefonundan çıkmaz. İki kişilik mod, sohbet, arkadaş durumu, davetler ve kasaba verileri genel MQTT sunucuları üzerinden yalnızca şifreli bağlantıyla (WSS/MQTTS, TLS) iletilir; bu sunucuların herkese açık olması bölüm 5 ve 6’da açıklanmıştır. Firebase ve AdMob bağlantıları TLS ile şifrelenir. Google Play Games bağlantıları Google tarafından şifrelenir. Bu hizmetlerin sunucuları Türkiye dışında olabilir; bu nedenle verilerin yurt dışına aktarılması söz konusu olabilir. Hiçbir sistem tamamen güvenli değildir.</p>
 
 <h2 id="tr-haklar">13. Haklarınız (KVKK m.11 ve GDPR)</h2>
 <p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, işlemeye itiraz etme ve bir denetim makamına şikâyet etme haklarına sahipsin. Talepler için: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. Türkiye’de KVKK kapsamında Kişisel Verileri Koruma Kurulu’na, AB/AEA’da yerel veri koruma makamına başvurabilirsin.</p>
 
 <h2 id="tr-degisiklik">14. Değişiklikler</h2>
-<p>Bu politikayı güncelleyebiliriz; özellikle sohbet, PvP, arkadaşlar, sıralama ve kasaba özellikleri eklendiğinde güncelleyeceğiz. Sayfanın üstündeki “Son güncelleme” tarihi değişir. Güncel sürüm her zaman bu adrestedir.</p>
+<p>Bu politikayı güncelleyebiliriz; örneğin oyuna yeni çevrimiçi özellikler eklendiğinde. Sayfanın üstündeki “Son güncelleme” tarihi değişir. Güncel sürüm her zaman bu adrestedir.</p>
 
 <p class="mut">Şehir Kaçağı · BTR Studio · <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a></p>
 </section>
@@ -196,7 +239,7 @@ Son güncelleme: 8 Aralık 2026</p>
 
 <h1>Privacy Policy</h1>
 <p class="mut"><strong>Şehir Kaçağı</strong> (Sehir Kacagi, package name: com.meliobtr.sokakkacagi)<br>
-Last updated: 8 December 2026</p>
+Last updated: 9 December 2026</p>
 
 <p>This policy explains which data is processed in the game Şehir Kaçağı, developed by <strong>BTR Studio</strong> (“we”), why it is processed, where it is stored and what your rights are. The game is intended for players aged 13 and over.</p>
 
@@ -208,7 +251,7 @@ Last updated: 8 December 2026</p>
   <li><a href="#en-local">Data stored on your device</a></li>
   <li><a href="#en-signin">Google Play Games sign-in</a></li>
   <li><a href="#en-two">Two-player mode and public MQTT brokers</a></li>
-  <li><a href="#en-soon">Coming soon: chat, PvP, friends, leaderboard, town</a></li>
+  <li><a href="#en-online">Online features: cloud save, chat, friends, town, PvP and leaderboard</a></li>
   <li><a href="#en-third">Third-party services</a></li>
   <li><a href="#en-perm">Permissions, ads and purchases</a></li>
   <li><a href="#en-retain">Retention</a></li>
@@ -227,10 +270,10 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 
 <h2 id="en-short">2. In short</h2>
 <ul>
-  <li>The game does not use a server of our own. Your character, appearance, coins and best score are stored <strong>only on your phone</strong>.</li>
+  <li>We do not operate a server of our own. Your character, appearance, coins and best score are stored on your phone. For the online features, a random user ID is created, and your game progress, such as diamonds, trophies and leaderboard scores, is kept in <strong>Google Firebase</strong> (section 6).</li>
   <li>We <strong>do not ask for or collect</strong> your e-mail address, phone number, real name, date of birth, contacts, photos, microphone or location (GPS).</li>
-  <li><strong>No ads</strong>, <strong>no in-app purchases</strong>. The game contains no analytics or crash-reporting tool of our own.</li>
-  <li>Data leaves your phone only in two cases: when you use <strong>two-player mode</strong> (with a room code), and when you choose the optional <strong>Google Play Games sign-in</strong>.</li>
+  <li>The game includes <strong>optional rewarded ads</strong> (Google AdMob); there are <strong>no in-app purchases</strong>. The game contains no analytics or crash-reporting tool of our own.</li>
+  <li>Data leaves your phone when you use <strong>two-player mode</strong> (with a room code), choose the optional <strong>Google Play Games sign-in</strong>, use the cloud save, <strong>chat</strong>, <strong>friends</strong>, <strong>PvP and the leaderboard</strong> or the <strong>town</strong>, and when an ad is shown.</li>
 </ul>
 
 <h2 id="en-local">3. Data stored on your device</h2>
@@ -239,7 +282,9 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 <tr><th>Data</th><th>Purpose</th></tr>
 <tr><td>The player name you choose</td><td>To show you in the lobby and in two-player mode. You do not have to use your real name, and we recommend that you don’t.</td></tr>
 <tr><td>Character choice (male / female), skin tone, hair colour, hairstyle, outfit choices</td><td>To create your character and remember your wardrobe choices</td></tr>
-<tr><td>Coins, best score, selected map and mode</td><td>To keep your progress</td></tr>
+<tr><td>Coins, diamonds, best score, trophies, quest and heist status, selected map and mode</td><td>To keep your progress (cloud copy in section 6)</td></tr>
+<tr><td>The last 150 chat messages received in the current session, players you muted or blocked, whether chat is on or off</td><td>To show chat history during the session and remember your chat preferences</td></tr>
+<tr><td>A local copy of your friend list and requests, the “Appear online” setting</td><td>To show your friend list quickly and remember your online visibility choice</td></tr>
 <tr><td>Language, sound and music settings, whether the first-launch flow was completed</td><td>To remember your settings</td></tr>
 <tr><td>Account state (guest or Google Play Games) and your Google Play Games display name</td><td>To show in Settings which account you are signed in with</td></tr>
 </table>
@@ -269,42 +314,79 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 <ul>
   <li>This data reaches <strong>your friend’s phone</strong> and the <strong>public MQTT broker</strong> relaying it. These brokers are public: anyone who knows the room code could subscribe to the same topic and see the game data being relayed. Please <strong>do not use your real name</strong> and share the room code only with the person you want to play with.</li>
   <li>When connecting to a broker, your <strong>IP address</strong> is visible to the broker operator. An approximate location (city/region level) can be derived from an IP address. No GPS or precise location is collected.</li>
-  <li>The connection is made over encrypted channels (WSS/MQTTS) first. If the encrypted brokers cannot be reached, the game may use an <strong>unencrypted</strong> fallback connection (MQTT, port 1883) as a last resort; in that case the relayed game data travels unencrypted.</li>
+  <li>The connection is always <strong>encrypted</strong> (WSS/MQTTS, TLS). The game does not use unencrypted connections; it does not connect to a broker whose certificate cannot be verified and tries the next encrypted broker instead.</li>
   <li>If you do not use two-player mode, this transfer does not happen.</li>
 </ul>
 
-<h2 id="en-soon">6. Coming soon: chat, PvP, friends, leaderboard, town</h2>
-<p>The features below are <strong>not in the game yet</strong> and will arrive in later versions. We describe in advance which data they will process; we will update this section before they launch.</p>
+<h2 id="en-online">6. Online features: cloud save, chat, friends, town, PvP and leaderboard</h2>
+<p>Chat, PvP, friends, the leaderboard and the town are in the game as of version 0.19.0. These features need an internet connection. This section explains which data each of them processes.</p>
+
+<h3>Anonymous user ID and cloud save (Google Firebase)</h3>
 <ul>
-  <li><strong>World chat and whispers:</strong> Your messages, your player name and the time sent are processed to run and moderate the chat. Messages in world chat are visible to other players in the lobby/town; whispers are visible only to the two participants. A profanity filter and options to block and report players will be included.</li>
-  <li><strong>PvP, trophies and ranks:</strong> Your trophy count, rank and match results are processed for matchmaking and the leaderboard. If no opponent is found, a computer-controlled opponent (bot) is used.</li>
-  <li><strong>Friends:</strong> Your friend list, friend requests and online status are processed.</li>
-  <li><strong>Leaderboard:</strong> Your player name, trophy count and rank are shown to other players.</li>
-  <li><strong>Town:</strong> Your character’s position and appearance in the town are shown to other players there.</li>
+  <li>For the online features, the game creates a random <strong>user ID</strong> with <strong>Firebase Anonymous Auth</strong> (Google), without you creating an account. This ID contains no e-mail address, phone number or real name.</li>
+  <li>Linked to this ID, <strong>Google Firebase Firestore</strong> stores: your player name (nickname), rank, trophy count, diamond balance, heist reward records (day/week, reward, loot collected, distance, whether your partner was a friend, a matched player or a bot), daily quest reward records and PvP match records (result, trophy change, distance, whether the opponent was a player or a bot).</li>
+  <li>For the leaderboard, your player name, trophy count (weekly and all-time) and best distance are kept in a publicly readable leaderboard row in Firestore and shown to other players.</li>
+  <li>Firebase is operated by Google; the data is stored on Google’s servers. See <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a>.</li>
 </ul>
-<p>Do not write your real name, phone number, address or other personal information in chat, in your player name or in your profile. Where the online features’ data will be stored (for example a free cloud database) is not decided yet; we will state it here once it is.</p>
+
+<h3>Lobby and town chat (world chat and whispers)</h3>
+<ul>
+  <li>The message text, message ID, your user ID, player name, rank, language, time sent and (for whispers) the recipient’s ID and name are relayed through <strong>free, public MQTT message brokers</strong> that we do not operate (shiftr.io, EMQX, HiveMQ). The connection is <strong>encrypted in transit with TLS</strong>.</li>
+  <li>Chat messages are <strong>not stored on our servers</strong> and are not kept as retained messages on the MQTT brokers. Your phone keeps only the last 150 messages received in the current session.</li>
+  <li>Messages in world chat are visible to other players connected to the chat. Whispers are visible only to the two participants; however, <strong>whispers are not end-to-end encrypted</strong>.</li>
+  <li>Because the brokers are public, someone connected to the same chat channel could see the relayed messages. Do not write your real name, phone number, address or other personal information in chat.</li>
+  <li>If you report a message, the report is stored in <strong>Firestore</strong> for moderation: the reporter’s ID, the reported player’s ID and name, the message text, the time and the language. The developer reviews reports.</li>
+  <li>The IDs of players who broke the rules and were banned from chat are kept in a ban list in Firestore. Banned players cannot post, and their messages are hidden from other players.</li>
+  <li>A <strong>Turkish and English profanity filter</strong> also catches alternative spellings. Links and phone numbers are hidden.</li>
+  <li>You can mute a player for 24 hours or block them permanently; these choices are kept on your phone. You can turn chat off completely in Settings.</li>
+</ul>
+
+<h3>Friends</h3>
+<ul>
+  <li>Your <strong>friend list</strong> (friend’s ID, name and date added), your <strong>friend requests</strong> (sender’s ID, name and rank) and the <strong>IDs of players you blocked</strong> are stored in <strong>Firestore</strong>. Only you and the friend concerned can see your friend list and requests.</li>
+  <li>Your <strong>online status</strong> and <strong>last-seen</strong> time, together with your player ID, name and rank, are published as a presence message on the public MQTT brokers and shown to your friends. Invites to a two-player run also go over MQTT.</li>
+  <li>If you turn off <strong>“Appear online”</strong> in Settings, your status is published as “hidden” and your friends don’t see you online.</li>
+</ul>
+
+<h3>Town</h3>
+<ul>
+  <li>While you are in the town, <strong>your user ID, name, rank, appearance (character and outfit), the number of your town copy and your position</strong> are shared with the other players in the same town copy through the public MQTT brokers.</li>
+  <li>When you leave the town, this information is cleared: the town presence message is emptied, and if the connection drops the broker does this automatically.</li>
+</ul>
+
+<h3>PvP, heist and bots</h3>
+<ul>
+  <li>In PvP, your trophy count, rank and match results are processed for matchmaking and the leaderboard.</li>
+  <li>If no suitable opponent is found in PvP, or no suitable partner in a heist, the game may match you with a <strong>bot opponent or bot partner</strong>. A bot is a computer-controlled character; no extra data is collected for this.</li>
+</ul>
 
 <h2 id="en-third">7. Third-party services</h2>
 <ul>
   <li><strong>Google Play Games Services</strong> (only if you sign in): sign-in and player display name. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-  <li><strong>Public MQTT brokers</strong> (only in two-player mode): shiftr.io, EMQX, HiveMQ. They relay data between the two phones; the broker operators can see your IP address and the relayed game data.</li>
+  <li><strong>Google Firebase</strong> (Anonymous Auth and Firestore): random user ID, cloud save (diamonds, heist and quest records), PvP matches and leaderboard, reports and chat ban list, friend list, requests and blocks. <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a></li>
+  <li><strong>Google AdMob</strong> (rewarded ads and the UMP consent screen): advertising ID, advertising and analytics data, diagnostics. <a href="https://policies.google.com/technologies/ads">About Google ads</a></li>
+  <li><strong>Public MQTT brokers</strong> (two-player mode, chat, friends’ status and invites, town): shiftr.io, EMQX, HiveMQ. They relay data between players; the broker operators can see your IP address and the relayed data.</li>
   <li><strong>Google Play:</strong> Downloading and updating the game happens through Google Play; Google’s own policy applies.</li>
   <li>Apart from these, we do not sell your data or share it with other companies for advertising or marketing.</li>
 </ul>
 
 <h2 id="en-perm">8. Permissions, ads and purchases</h2>
 <ul>
-  <li><strong>Permissions:</strong> internet access and network state. No location, camera, microphone, contacts or storage permission is requested.</li>
-  <li>The app includes the Google Play Billing (BILLING) permission added by the Android build system; however, the game has <strong>no purchases</strong> and this permission is not used.</li>
-  <li><strong>No ads.</strong> The advertising ID is not used.</li>
+  <li><strong>Permissions:</strong> internet access, network state and the advertising ID (AD_ID and Google advertising services permissions). No location, camera, microphone, contacts or storage permission is requested.</li>
+  <li><strong>Ads:</strong> The game includes <strong>optional rewarded ads</strong> shown through <strong>Google AdMob</strong>; for example, when you are caught in a single-player run you can watch an ad to continue. Before ads, Google’s <strong>UMP (User Messaging Platform)</strong> consent screen is shown where required, and you can set your ad preferences there.</li>
+  <li>The <strong>advertising ID</strong> is used to show and measure ads (advertising and analytics). AdMob may also collect <strong>diagnostics</strong> (for example device and app information, ad interactions) to operate and secure ads. AdMob’s data processing is governed by Google’s privacy policy.</li>
+  <li>There are <strong>no in-app purchases</strong>.</li>
 </ul>
 
 <h2 id="en-retain">9. Retention</h2>
 <div class="scroll">
 <table>
 <tr><th>Data</th><th>Period</th></tr>
-<tr><td>Game data on your phone (name, appearance, coins, best score, settings)</td><td>Until you delete it, reset progress or uninstall the app</td></tr>
-<tr><td>Game data in two-player mode</td><td>Not stored by us. Copies on the public MQTT brokers are kept according to those brokers’ own rules; the room-state message may remain on the broker for some time.</td></tr>
+<tr><td>Game data on your phone (name, appearance, coins, diamonds, best score, settings, chat session)</td><td>Until you delete it, reset progress or uninstall the app. Chat messages from the session are removed when the game closes.</td></tr>
+<tr><td>Cloud save, PvP matches and leaderboard row, friend list, requests and blocks in Firebase Firestore</td><td>Until you ask for deletion or the service ends. When you remove a friend, that friendship record is deleted; when a request is declined or cancelled, that request is deleted.</td></tr>
+<tr><td>Reported chat messages and the chat ban list (Firestore)</td><td>For as long as needed for moderation</td></tr>
+<tr><td>Two-player mode, chat, friends’ status and invites, town data (public MQTT brokers)</td><td>Not stored by us. Copies on the public MQTT brokers are kept according to those brokers’ own rules; retained state messages such as room state, friends’ online status and town presence may remain on the broker until they are replaced or emptied.</td></tr>
+<tr><td>Ad data (AdMob)</td><td>According to Google’s policy; not stored by us</td></tr>
 <tr><td>Google Play Games data</td><td>According to Google’s policy; not stored by us</td></tr>
 <tr><td>Support e-mails you send us</td><td>For as long as needed to resolve your request</td></tr>
 </table>
@@ -312,25 +394,25 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 
 <h2 id="en-delete">10. Deleting your data</h2>
 <div class="box">
-<p>Because your game data is stored on your phone, you can delete it yourself:</p>
+<p>You can delete the game data on your phone yourself:</p>
 <ul>
   <li>In the game: <strong>gear icon (Settings, top left) &gt; Reset progress</strong>.</li>
   <li>In phone settings: <strong>Settings &gt; Apps &gt; Şehir Kaçağı &gt; Storage &gt; Clear data</strong>, or uninstall the app.</li>
 </ul>
-<p>For any request about your account, write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. You can manage data in your Google Play Games profile from your Google account or the Play Games app.</p>
+<p>To have the data stored <strong>on our servers (Firebase)</strong> deleted (your user ID, cloud save, leaderboard row, friend list, reports), write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. “Reset progress” in the game only deletes data on your phone; it does not delete data in the cloud. You can manage data in your Google Play Games profile from your Google account or the Play Games app, and the advertising ID in Android settings (Privacy &gt; Ads).</p>
 </div>
 
 <h2 id="en-children">11. Children</h2>
 <p>The game is intended for players aged <strong>13 and over</strong> and is not directed at children. <strong>We do not collect your date of birth or age.</strong> If we learn that we have received personal data of a child under 13, we will delete it. If you are a parent and think your child is playing, write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. In some countries the age of digital consent is higher than 13; in those countries parental permission is required.</p>
 
 <h2 id="en-security">12. Security and international transfers</h2>
-<p>Most game data never leaves your phone. In two-player mode data is relayed over encrypted connections (WSS/MQTTS) first; the unencrypted fallback and the public nature of the brokers are described in section 5. Google Play Games connections are encrypted by Google. The servers of these services may be located outside your country, so data may be transferred abroad. No system is completely secure.</p>
+<p>Game data on your phone stays on your phone. Data for two-player mode, chat, friends’ status, invites and the town is relayed through the public MQTT brokers only over encrypted connections (WSS/MQTTS, TLS); the public nature of these brokers is described in sections 5 and 6. Connections to Firebase and AdMob are encrypted with TLS. Google Play Games connections are encrypted by Google. The servers of these services may be located outside your country, so data may be transferred abroad. No system is completely secure.</p>
 
 <h2 id="en-rights">13. Your rights (KVKK and GDPR)</h2>
 <p>You have the right to learn whether your data is processed, to request information, to request correction or deletion, to object to processing and to lodge a complaint with a supervisory authority. For requests: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. In Türkiye you can apply to the Personal Data Protection Board (KVKK); in the EU/EEA to your local data protection authority.</p>
 
 <h2 id="en-changes">14. Changes</h2>
-<p>We may update this policy, in particular when chat, PvP, friends, leaderboard and town features are added. The “Last updated” date at the top of the page will change. The current version is always at this address.</p>
+<p>We may update this policy, for example when new online features are added to the game. The “Last updated” date at the top of the page will change. The current version is always at this address.</p>
 
 <p class="mut">Şehir Kaçağı · BTR Studio · <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a></p>
 </section>
