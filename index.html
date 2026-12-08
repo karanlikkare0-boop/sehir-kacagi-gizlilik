@@ -10,15 +10,18 @@
   (Firebase anonim giriş + Firestore, AdMob ödüllü reklamlar, sohbet, arkadaşlar, kasaba, PvP, sıralama).
   Stil: Midnight Match gizlilik sayfasından (https://midnight-match-3f424.web.app/gizlilik/) alındı.
   Posta adresi yok (kullanıcı isteği). Veri iddiaları koddan kontrol edildi (8 Aralık 2026):
-  - Yerel kayıt PlayerPrefs: ad, altın, rekor, karakter, görünüm (ten/saç), kıyafet, dil, ses/müzik, hesap durumu, Google Play Games görünen adı.
+  - Yerel kayıt PlayerPrefs: ad, altın, rekor, karakter, görünüm (ten/saç), kıyafet, dil, ses/müzik, hesap durumu.
   - İki kişilik mod: genel MQTT sunucuları (shiftr.io, EMQX, HiveMQ; üçü de TLS, şifresiz yedek vc17'de kaldırıldı). Gönderilen: oyuncu adı, karakter, kıyafet, görünüm, konum/şerit, skor, altın, hız.
-  - Google Play Games v2: yalnız giriş + görünen ad (yerelde saklanır).
   - İzinler (launcher release birleşik manifest, 14:14): INTERNET, ACCESS_NETWORK_STATE, com.android.vending.BILLING (şablondan gelen com.unity.purchasing; oyunda satın alma kodu yok), uygulama içi DYNAMIC_RECEIVER izni.
   - Unity Analytics / Ads / Purchasing / Insights / Cloud Diagnostics: kapalı.
   0.19.0 kontrolü (9 Aralık 2026): vc24 APK izinleri INTERNET, ACCESS_NETWORK_STATE, AD_ID, ACCESS_ADSERVICES_*,
   READ_GSERVICES, WAKE_LOCK, FOREGROUND_SERVICE (BILLING yok). MQTT ayarları yalnız wss/mqtts. Sohbet, arkadaş durumu,
   davet ve kasaba varlık/hareket verisi MQTT üzerinden; şikâyetler, arkadaş listesi/istekleri/engeller, elmas, soygun
   kayıtları, PvP maçları ve sıralama Firestore'da (firebase/firestore.rules).
+  0.20.0 (vc25, 9 Aralık 2026): Eski oyun hizmetleri girişi kaldırıldı. İsteğe bağlı Google ile giriş (Firebase Auth + Credential Manager):
+  e-posta ve ad Firebase Auth'tan alınır, anonim UID Google hesabına bağlanır. Profil yedeği users/{uid}/profile/main
+  (altın, rekor, karakter, görünüm, kıyafet setleri, görev ilerlemesi; yalnız sahibi okur/yazar). Ayarlar'da çıkış yok.
+  vc25 izinleri: önceki + USE_BIOMETRIC, USE_FINGERPRINT (Credential Manager kütüphanelerinden).
 -->
 <style>
   :root{--bg:#0f0a1e;--fg:#ece6fa;--mut:#b8abd6;--acc:#e9c46a;--card:#1a1233;--line:#3a2d63}
@@ -64,7 +67,7 @@ Son güncelleme: 9 Aralık 2026</p>
   <li><a href="#tr-kimiz">Veri sorumlusu ve iletişim</a></li>
   <li><a href="#tr-ozet">Kısaca</a></li>
   <li><a href="#tr-yerel">Cihazında saklanan veriler</a></li>
-  <li><a href="#tr-giris">Google Play Games ile giriş</a></li>
+  <li><a href="#tr-giris">Google ile giriş</a></li>
   <li><a href="#tr-iki">İki kişilik mod ve genel MQTT sunucuları</a></li>
   <li><a href="#tr-cevrimici">Çevrimiçi özellikler: bulut kaydı, sohbet, arkadaşlar, kasaba, PvP ve sıralama</a></li>
   <li><a href="#tr-ucuncu">Üçüncü taraf hizmetler</a></li>
@@ -86,9 +89,9 @@ Son güncelleme: 9 Aralık 2026</p>
 <h2 id="tr-ozet">2. Kısaca</h2>
 <ul>
   <li>Kendi sunucumuzu işletmeyiz. Karakterin, görünümün, altının ve rekorun telefonunda saklanır. Çevrimiçi özellikler için rastgele bir kullanıcı kimliği oluşturulur; elmasların, kupaların ve sıralama skorların gibi oyun ilerlemen <strong>Google Firebase</strong>’de tutulur (bölüm 6).</li>
-  <li>E-posta adresi, telefon numarası, gerçek ad, doğum tarihi, rehber, fotoğraf, mikrofon ya da konum (GPS) <strong>istemeyiz ve toplamayız</strong>.</li>
+  <li>Telefon numarası, doğum tarihi, rehber, fotoğraf, mikrofon ya da konum (GPS) <strong>istemeyiz ve toplamayız</strong>. E-posta adresi ve ad yalnızca isteğe bağlı <strong>Google ile giriş</strong> yaparsan, hesap yönetimi için alınır (bölüm 4).</li>
   <li>Oyunda <strong>isteğe bağlı ödüllü reklamlar</strong> (Google AdMob) vardır; <strong>uygulama içi satın alma yoktur</strong>. Oyunda kendi analiz ya da çökme raporlama aracımız yok.</li>
-  <li>Veriler şu durumlarda telefonundan çıkar: <strong>iki kişilik modu</strong> kullanırsan (oda koduyla), isteğe bağlı <strong>Google Play Games ile giriş</strong> yaparsan, bulut kaydı, <strong>sohbet</strong>, <strong>arkadaşlar</strong>, <strong>PvP ve sıralama</strong> ya da <strong>kasabayı</strong> kullanırsan ve reklam gösterilirse.</li>
+  <li>Veriler şu durumlarda telefonundan çıkar: <strong>iki kişilik modu</strong> kullanırsan (oda koduyla), isteğe bağlı <strong>Google ile giriş</strong> yaparsan, bulut kaydı, <strong>sohbet</strong>, <strong>arkadaşlar</strong>, <strong>PvP ve sıralama</strong> ya da <strong>kasabayı</strong> kullanırsan ve reklam gösterilirse.</li>
 </ul>
 
 <h2 id="tr-yerel">3. Cihazında saklanan veriler</h2>
@@ -101,17 +104,18 @@ Son güncelleme: 9 Aralık 2026</p>
 <tr><td>Sohbette bu oturumda aldığın son 150 mesaj, susturduğun ve engellediğin oyuncular, sohbet açık/kapalı ayarı</td><td>Sohbet geçmişini oturum boyunca göstermek ve sohbet tercihlerini hatırlamak</td></tr>
 <tr><td>Arkadaş listesinin ve isteklerin yerel kopyası, “Çevrimiçi görün” ayarı</td><td>Arkadaş listesini hızlı göstermek ve çevrimiçi görünürlük tercihini hatırlamak</td></tr>
 <tr><td>Dil, ses ve müzik ayarları, ilk açılış akışının tamamlandığı bilgisi</td><td>Ayarlarını hatırlamak</td></tr>
-<tr><td>Hesap durumu (misafir ya da Google Play Games) ve Google Play Games görünen adı</td><td>Ayarlarda hangi hesapla girdiğini göstermek</td></tr>
+<tr><td>Hesap durumu (misafir ya da Google’a bağlı) ve Google ile giriş yaptıysan bağlı hesabın e-posta adresi</td><td>Ayarlarda hangi hesapla bağlı olduğunu göstermek</td></tr>
 </table>
 </div>
 <p>Bu veriler telefonundaki uygulama depolamasında (PlayerPrefs) tutulur ve bize gönderilmez. Uygulamayı kaldırırsan ya da Ayarlar &gt; <strong>İlerlemeyi sıfırla</strong> dersen silinir.</p>
 
-<h2 id="tr-giris">4. Google Play Games ile giriş</h2>
+<h2 id="tr-giris">4. Google ile giriş</h2>
 <ul>
-  <li>Giriş <strong>isteğe bağlıdır</strong>; “Misafir olarak devam et” ile giriş yapmadan oynayabilirsin.</li>
-  <li>Google Play Games ile giriş yaparsan oyun Google’dan yalnızca <strong>oyuncu görünen adını (oyuncu adı)</strong> alır ve telefonunda saklar. E-posta adresini, şifreni ya da Google hesap bilgilerini almayız.</li>
-  <li>Google, Play Games Hizmetleri’ni sunarken kendi gizlilik politikasına göre veri işler (örneğin oyuncu kimliği ve hizmetin çalışması için tanılama verileri). Bkz. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
-  <li>Ayarlar &gt; Hesap bölümünden çıkış yapabilirsin; oyun misafir moduna döner.</li>
+  <li>Google ile giriş <strong>isteğe bağlıdır</strong>. “<strong>Şimdilik geç</strong>” diyerek giriş yapmadan oynayabilirsin; bu durumda ilerlemen bu telefonda saklanır. Google hesabını daha sonra Ayarlar’dan bağlayabilirsin.</li>
+  <li>Giriş, <strong>Google Firebase Auth</strong> üzerinden, Android’in <strong>Google Credential Manager</strong> bileşeniyle (androidx.credentials) yapılır. Google hesabının şifresini görmeyiz.</li>
+  <li>Giriş yaparsan uygulama Firebase Auth’tan Google hesabının <strong>e-posta adresini</strong> ve <strong>adını</strong> alır. Bunlar <strong>yalnızca hesap yönetimi</strong> için kullanılır: giriş yapmak ve ilerlemeni geri yüklemek. Reklam ya da pazarlama için kullanılmaz.</li>
+  <li>Giriş yaptığında oyunun oluşturduğu <strong>anonim kullanıcı kimliği Google hesabına bağlanır</strong>; kullanıcı kimliğin ve ilerlemen korunur. Google hesabın daha önce başka bir oyun hesabına bağlandıysa, onay verirsen o hesaba geçilir ve o hesabın ilerlemesi geçerli olur.</li>
+  <li>Google, giriş hizmetini sunarken kendi gizlilik politikasına göre veri işler. Bkz. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
 </ul>
 
 <h2 id="tr-iki">5. İki kişilik mod ve genel MQTT sunucuları</h2>
@@ -141,6 +145,7 @@ Son güncelleme: 9 Aralık 2026</p>
   <li>Çevrimiçi özellikler için oyun, sen bir hesap oluşturmadan <strong>Firebase Anonymous Auth</strong> (Google) ile rastgele bir <strong>kullanıcı kimliği</strong> oluşturur. Bu kimlik e-posta adresi, telefon numarası ya da gerçek ad içermez.</li>
   <li>Bu kimliğe bağlı olarak <strong>Google Firebase Firestore</strong>’da şunlar saklanır: oyuncu adın (takma adın), rütben, kupa sayın, elmas bakiyen, soygun ödülü kayıtların (hangi gün/hafta, ödül, toplanan ganimet, mesafe, ortağın arkadaş, eşleşen oyuncu ya da bot olduğu), günlük görev ödülü kayıtların ve PvP maç kayıtların (sonuç, kupa değişimi, mesafe, rakibin oyuncu ya da bot olduğu).</li>
   <li>Sıralama tablosu için oyuncu adın, kupa sayın (haftalık ve tüm zamanlar) ve en iyi mesafen Firestore’da herkese açık bir sıralama satırında tutulur ve diğer oyunculara gösterilir.</li>
+  <li><strong>İlerleme yedeği:</strong> Google hesabına bağlı oturumlarda ilerlemen Firestore’da <strong>users/{uid}/profile/main</strong> belgesinde de yedeklenir: <strong>altın, rekor, seçili karakter, görünüm ve kıyafet seti, görev ilerlemesi</strong>. Bu belgeyi <strong>yalnızca sahibi</strong> (senin kullanıcı kimliğin) okuyabilir ve yazabilir. Bu yedek sayesinde Google ile giriş yaptığında ilerlemeni başka bir cihazda ya da yeniden kurulumdan sonra geri yükleyebilirsin. Giriş yapmadan oynarsan bu yedek tutulmaz.</li>
   <li>Firebase’i Google işletir; veriler Google’ın sunucularında saklanır. Bkz. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik bilgileri</a>.</li>
 </ul>
 
@@ -177,8 +182,8 @@ Son güncelleme: 9 Aralık 2026</p>
 
 <h2 id="tr-ucuncu">7. Üçüncü taraf hizmetler</h2>
 <ul>
-  <li><strong>Google Play Games Hizmetleri</strong> (yalnızca giriş yaparsan): giriş ve oyuncu görünen adı. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
-  <li><strong>Google Firebase</strong> (Anonymous Auth ve Firestore): rastgele kullanıcı kimliği, bulut kaydı (elmas, soygun ve görev kayıtları), PvP maçları ve sıralama, şikâyetler ve sohbet yasak listesi, arkadaş listesi, istekler ve engeller. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik bilgileri</a></li>
+  <li><strong>Google ile giriş</strong> (Firebase Auth ve Google Credential Manager; yalnızca giriş yaparsan): Google hesabının e-posta adresi ve adı, hesap yönetimi için. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
+  <li><strong>Google Firebase</strong> (Auth ve Firestore): rastgele kullanıcı kimliği, bulut kaydı ve ilerleme yedeği (elmas, soygun ve görev kayıtları), PvP maçları ve sıralama, şikâyetler ve sohbet yasak listesi, arkadaş listesi, istekler ve engeller. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik ve güvenlik bilgileri</a></li>
   <li><strong>Google AdMob</strong> (ödüllü reklamlar ve UMP onay ekranı): reklam kimliği, reklam ve analiz verileri, tanılama verileri. <a href="https://policies.google.com/technologies/ads">Google reklamlar hakkında</a></li>
   <li><strong>Genel MQTT sunucuları</strong> (iki kişilik mod, sohbet, arkadaş durumu ve davetler, kasaba): shiftr.io, EMQX, HiveMQ. Veriyi oyuncular arasında iletirler; sunucu işletmecileri IP adresini ve iletilen veriyi görebilir.</li>
   <li><strong>Google Play:</strong> Oyunu indirmen ve güncellemen Google Play üzerinden olur; Google’ın kendi politikası geçerlidir.</li>
@@ -202,7 +207,8 @@ Son güncelleme: 9 Aralık 2026</p>
 <tr><td>Şikâyet edilen sohbet mesajları ve sohbet yasak listesi (Firestore)</td><td>Denetim için gerektiği süre boyunca</td></tr>
 <tr><td>İki kişilik mod, sohbet, arkadaş durumu ve davetler, kasaba verisi (genel MQTT sunucuları)</td><td>Bizde saklanmaz. Genel MQTT sunucularındaki kopyalar o sunucuların kendi kurallarına göre tutulur; oda durumu, arkadaşların çevrimiçi durumu ve kasaba varlık mesajı gibi kalıcı (retained) durum mesajları değiştirilene ya da boşaltılana kadar sunucuda kalabilir.</td></tr>
 <tr><td>Reklam verileri (AdMob)</td><td>Google’ın politikasına göre; bizde saklanmaz</td></tr>
-<tr><td>Google Play Games verisi</td><td>Google’ın politikasına göre; bizde saklanmaz</td></tr>
+<tr><td>Google hesabının e-posta adresi ve adı (Firebase Auth; yalnızca Google ile giriş yaptıysan)</td><td>E-posta ile silme isteyene ya da hizmet sona erene kadar</td></tr>
+<tr><td>İlerleme yedeği (Firestore, users/{uid}/profile/main)</td><td>E-posta ile silme isteyene ya da hizmet sona erene kadar</td></tr>
 <tr><td>Bize gönderdiğin destek e-postaları</td><td>Talebini çözmek için gereken süre boyunca</td></tr>
 </table>
 </div>
@@ -214,14 +220,14 @@ Son güncelleme: 9 Aralık 2026</p>
   <li>Oyun içinde: sol üstteki <strong>dişli (Ayarlar) &gt; İlerlemeyi sıfırla</strong>.</li>
   <li>Telefon ayarlarından: <strong>Ayarlar &gt; Uygulamalar &gt; Şehir Kaçağı &gt; Depolama &gt; Verileri temizle</strong>, ya da uygulamayı kaldır.</li>
 </ul>
-<p><strong>Sunucularımızda (Firebase) saklanan verilerin</strong> (kullanıcı kimliğin, bulut kaydın, sıralama satırın, arkadaş listen, şikâyet kayıtların) silinmesi için <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yaz. Oyun içindeki “İlerlemeyi sıfırla” yalnızca telefonundaki verileri siler; buluttaki veriler bu işlemle silinmez. Google Play Games profilindeki verileri Google hesabından ya da Play Games uygulamasından, reklam kimliğini Android ayarlarından (Gizlilik &gt; Reklamlar) yönetebilirsin.</p>
+<p><strong>Firebase hesabının ve buluttaki verilerinin</strong> (kullanıcı kimliğin, Google ile giriş yaptıysan e-posta adresin ve adın, bulut kaydın, ilerleme yedeğin, sıralama satırın, arkadaş listen, şikâyet kayıtların) silinmesi için <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine e-posta gönder. Talebin üzerine <strong>Firebase hesabın ve buluttaki verilerin silinir</strong>. Oyun içindeki “İlerlemeyi sıfırla” yalnızca telefonundaki verileri siler; buluttaki veriler bu işlemle silinmez. Reklam kimliğini Android ayarlarından (Gizlilik &gt; Reklamlar) yönetebilirsin.</p>
 </div>
 
 <h2 id="tr-cocuklar">11. Çocuklar</h2>
 <p>Oyun <strong>13 yaş ve üzeri</strong> oyuncular içindir ve çocuklara yönelik değildir. <strong>Doğum tarihini ya da yaşını toplamayız.</strong> 13 yaşından küçük bir çocuğa ait kişisel veri aldığımızı öğrenirsek bu veriyi sileriz. Ebeveynsen ve çocuğunun oynadığını düşünüyorsan <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yaz. Bazı ülkelerde dijital rıza yaşı 13’ten yüksektir; o ülkelerde ebeveyn izni gerekir.</p>
 
 <h2 id="tr-guvenlik">12. Güvenlik ve yurt dışına aktarım</h2>
-<p>Telefonundaki oyun verileri telefonundan çıkmaz. İki kişilik mod, sohbet, arkadaş durumu, davetler ve kasaba verileri genel MQTT sunucuları üzerinden yalnızca şifreli bağlantıyla (WSS/MQTTS, TLS) iletilir; bu sunucuların herkese açık olması bölüm 5 ve 6’da açıklanmıştır. Firebase ve AdMob bağlantıları TLS ile şifrelenir. Google Play Games bağlantıları Google tarafından şifrelenir. Bu hizmetlerin sunucuları Türkiye dışında olabilir; bu nedenle verilerin yurt dışına aktarılması söz konusu olabilir. Hiçbir sistem tamamen güvenli değildir.</p>
+<p>Telefonundaki oyun verileri telefonundan çıkmaz. İki kişilik mod, sohbet, arkadaş durumu, davetler ve kasaba verileri genel MQTT sunucuları üzerinden yalnızca şifreli bağlantıyla (WSS/MQTTS, TLS) iletilir; bu sunucuların herkese açık olması bölüm 5 ve 6’da açıklanmıştır. Firebase ve AdMob bağlantıları TLS ile şifrelenir. Google ile giriş bağlantıları da TLS ile şifrelenir. Bu hizmetlerin sunucuları Türkiye dışında olabilir; bu nedenle verilerin yurt dışına aktarılması söz konusu olabilir. Hiçbir sistem tamamen güvenli değildir.</p>
 
 <h2 id="tr-haklar">13. Haklarınız (KVKK m.11 ve GDPR)</h2>
 <p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, işlemeye itiraz etme ve bir denetim makamına şikâyet etme haklarına sahipsin. Talepler için: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. Türkiye’de KVKK kapsamında Kişisel Verileri Koruma Kurulu’na, AB/AEA’da yerel veri koruma makamına başvurabilirsin.</p>
@@ -249,7 +255,7 @@ Last updated: 9 December 2026</p>
   <li><a href="#en-who">Controller and contact</a></li>
   <li><a href="#en-short">In short</a></li>
   <li><a href="#en-local">Data stored on your device</a></li>
-  <li><a href="#en-signin">Google Play Games sign-in</a></li>
+  <li><a href="#en-signin">Google sign-in</a></li>
   <li><a href="#en-two">Two-player mode and public MQTT brokers</a></li>
   <li><a href="#en-online">Online features: cloud save, chat, friends, town, PvP and leaderboard</a></li>
   <li><a href="#en-third">Third-party services</a></li>
@@ -271,9 +277,9 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 <h2 id="en-short">2. In short</h2>
 <ul>
   <li>We do not operate a server of our own. Your character, appearance, coins and best score are stored on your phone. For the online features, a random user ID is created, and your game progress, such as diamonds, trophies and leaderboard scores, is kept in <strong>Google Firebase</strong> (section 6).</li>
-  <li>We <strong>do not ask for or collect</strong> your e-mail address, phone number, real name, date of birth, contacts, photos, microphone or location (GPS).</li>
+  <li>We <strong>do not ask for or collect</strong> your phone number, date of birth, contacts, photos, microphone or location (GPS). Your e-mail address and name are received only if you choose the optional <strong>Google sign-in</strong>, for account management (section 4).</li>
   <li>The game includes <strong>optional rewarded ads</strong> (Google AdMob); there are <strong>no in-app purchases</strong>. The game contains no analytics or crash-reporting tool of our own.</li>
-  <li>Data leaves your phone when you use <strong>two-player mode</strong> (with a room code), choose the optional <strong>Google Play Games sign-in</strong>, use the cloud save, <strong>chat</strong>, <strong>friends</strong>, <strong>PvP and the leaderboard</strong> or the <strong>town</strong>, and when an ad is shown.</li>
+  <li>Data leaves your phone when you use <strong>two-player mode</strong> (with a room code), choose the optional <strong>Google sign-in</strong>, use the cloud save, <strong>chat</strong>, <strong>friends</strong>, <strong>PvP and the leaderboard</strong> or the <strong>town</strong>, and when an ad is shown.</li>
 </ul>
 
 <h2 id="en-local">3. Data stored on your device</h2>
@@ -286,17 +292,18 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 <tr><td>The last 150 chat messages received in the current session, players you muted or blocked, whether chat is on or off</td><td>To show chat history during the session and remember your chat preferences</td></tr>
 <tr><td>A local copy of your friend list and requests, the “Appear online” setting</td><td>To show your friend list quickly and remember your online visibility choice</td></tr>
 <tr><td>Language, sound and music settings, whether the first-launch flow was completed</td><td>To remember your settings</td></tr>
-<tr><td>Account state (guest or Google Play Games) and your Google Play Games display name</td><td>To show in Settings which account you are signed in with</td></tr>
+<tr><td>Account state (guest or linked to Google) and, if you signed in with Google, the e-mail address of the linked account</td><td>To show in Settings which account you are linked with</td></tr>
 </table>
 </div>
 <p>This data is kept in the app storage on your phone (PlayerPrefs) and is not sent to us. It is deleted if you uninstall the app or use Settings &gt; <strong>Reset progress</strong>.</p>
 
-<h2 id="en-signin">4. Google Play Games sign-in</h2>
+<h2 id="en-signin">4. Google sign-in</h2>
 <ul>
-  <li>Sign-in is <strong>optional</strong>; you can play without signing in by choosing “Continue as guest”.</li>
-  <li>If you sign in with Google Play Games, the game receives only your <strong>player display name (gamer name)</strong> from Google and stores it on your phone. We do not receive your e-mail address, password or Google account details.</li>
-  <li>Google processes data under its own privacy policy when providing Play Games Services (for example your player ID and diagnostics for operating the service). See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-  <li>You can sign out under Settings &gt; Account; the game then returns to guest mode.</li>
+  <li>Google sign-in is <strong>optional</strong>. You can tap “<strong>Skip for now</strong>” (“Şimdilik geç”) and play without signing in; in that case your progress is stored on this phone. You can link your Google account later in Settings.</li>
+  <li>Sign-in uses <strong>Google Firebase Auth</strong> through Android’s <strong>Google Credential Manager</strong> (androidx.credentials). We never see your Google account password.</li>
+  <li>If you sign in, the app receives the Google account’s <strong>e-mail address</strong> and <strong>name</strong> from Firebase Auth. They are used <strong>only for account management</strong>: signing in and restoring your progress. They are not used for advertising or marketing.</li>
+  <li>When you sign in, the <strong>anonymous user ID</strong> created by the game is <strong>linked to your Google account</strong>, so your user ID and progress are kept. If your Google account was already linked to another game account, you can confirm switching to that account, and that account’s progress then applies.</li>
+  <li>Google processes data under its own privacy policy when providing the sign-in service. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
 </ul>
 
 <h2 id="en-two">5. Two-player mode and public MQTT brokers</h2>
@@ -326,6 +333,7 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
   <li>For the online features, the game creates a random <strong>user ID</strong> with <strong>Firebase Anonymous Auth</strong> (Google), without you creating an account. This ID contains no e-mail address, phone number or real name.</li>
   <li>Linked to this ID, <strong>Google Firebase Firestore</strong> stores: your player name (nickname), rank, trophy count, diamond balance, heist reward records (day/week, reward, loot collected, distance, whether your partner was a friend, a matched player or a bot), daily quest reward records and PvP match records (result, trophy change, distance, whether the opponent was a player or a bot).</li>
   <li>For the leaderboard, your player name, trophy count (weekly and all-time) and best distance are kept in a publicly readable leaderboard row in Firestore and shown to other players.</li>
+  <li><strong>Progress backup:</strong> For sessions linked to a Google account, your progress is also backed up in Firestore in the <strong>users/{uid}/profile/main</strong> document: <strong>coins, best score, selected character, looks and outfit set, quest progress</strong>. Only <strong>the owner</strong> (your user ID) can read or write this document. With this backup, when you sign in with Google you can restore your progress on another device or after reinstalling. If you play without signing in, this backup is not kept.</li>
   <li>Firebase is operated by Google; the data is stored on Google’s servers. See <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a>.</li>
 </ul>
 
@@ -362,8 +370,8 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 
 <h2 id="en-third">7. Third-party services</h2>
 <ul>
-  <li><strong>Google Play Games Services</strong> (only if you sign in): sign-in and player display name. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-  <li><strong>Google Firebase</strong> (Anonymous Auth and Firestore): random user ID, cloud save (diamonds, heist and quest records), PvP matches and leaderboard, reports and chat ban list, friend list, requests and blocks. <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a></li>
+  <li><strong>Google sign-in</strong> (Firebase Auth and Google Credential Manager; only if you sign in): the Google account’s e-mail address and name, for account management. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+  <li><strong>Google Firebase</strong> (Auth and Firestore): random user ID, cloud save and progress backup (diamonds, heist and quest records), PvP matches and leaderboard, reports and chat ban list, friend list, requests and blocks. <a href="https://firebase.google.com/support/privacy">Firebase Privacy and Security</a></li>
   <li><strong>Google AdMob</strong> (rewarded ads and the UMP consent screen): advertising ID, advertising and analytics data, diagnostics. <a href="https://policies.google.com/technologies/ads">About Google ads</a></li>
   <li><strong>Public MQTT brokers</strong> (two-player mode, chat, friends’ status and invites, town): shiftr.io, EMQX, HiveMQ. They relay data between players; the broker operators can see your IP address and the relayed data.</li>
   <li><strong>Google Play:</strong> Downloading and updating the game happens through Google Play; Google’s own policy applies.</li>
@@ -387,7 +395,8 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
 <tr><td>Reported chat messages and the chat ban list (Firestore)</td><td>For as long as needed for moderation</td></tr>
 <tr><td>Two-player mode, chat, friends’ status and invites, town data (public MQTT brokers)</td><td>Not stored by us. Copies on the public MQTT brokers are kept according to those brokers’ own rules; retained state messages such as room state, friends’ online status and town presence may remain on the broker until they are replaced or emptied.</td></tr>
 <tr><td>Ad data (AdMob)</td><td>According to Google’s policy; not stored by us</td></tr>
-<tr><td>Google Play Games data</td><td>According to Google’s policy; not stored by us</td></tr>
+<tr><td>Google account e-mail address and name (Firebase Auth; only if you signed in with Google)</td><td>Until you ask for deletion by e-mail or the service ends</td></tr>
+<tr><td>Progress backup (Firestore, users/{uid}/profile/main)</td><td>Until you ask for deletion by e-mail or the service ends</td></tr>
 <tr><td>Support e-mails you send us</td><td>For as long as needed to resolve your request</td></tr>
 </table>
 </div>
@@ -399,14 +408,14 @@ Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com
   <li>In the game: <strong>gear icon (Settings, top left) &gt; Reset progress</strong>.</li>
   <li>In phone settings: <strong>Settings &gt; Apps &gt; Şehir Kaçağı &gt; Storage &gt; Clear data</strong>, or uninstall the app.</li>
 </ul>
-<p>To have the data stored <strong>on our servers (Firebase)</strong> deleted (your user ID, cloud save, leaderboard row, friend list, reports), write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. “Reset progress” in the game only deletes data on your phone; it does not delete data in the cloud. You can manage data in your Google Play Games profile from your Google account or the Play Games app, and the advertising ID in Android settings (Privacy &gt; Ads).</p>
+<p>To have your <strong>Firebase account and cloud data</strong> deleted (your user ID, your e-mail address and name if you signed in with Google, cloud save, progress backup, leaderboard row, friend list, reports), send an e-mail to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. On your request, <strong>your Firebase account and cloud data are deleted</strong>. “Reset progress” in the game only deletes data on your phone; it does not delete data in the cloud. You can manage the advertising ID in Android settings (Privacy &gt; Ads).</p>
 </div>
 
 <h2 id="en-children">11. Children</h2>
 <p>The game is intended for players aged <strong>13 and over</strong> and is not directed at children. <strong>We do not collect your date of birth or age.</strong> If we learn that we have received personal data of a child under 13, we will delete it. If you are a parent and think your child is playing, write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. In some countries the age of digital consent is higher than 13; in those countries parental permission is required.</p>
 
 <h2 id="en-security">12. Security and international transfers</h2>
-<p>Game data on your phone stays on your phone. Data for two-player mode, chat, friends’ status, invites and the town is relayed through the public MQTT brokers only over encrypted connections (WSS/MQTTS, TLS); the public nature of these brokers is described in sections 5 and 6. Connections to Firebase and AdMob are encrypted with TLS. Google Play Games connections are encrypted by Google. The servers of these services may be located outside your country, so data may be transferred abroad. No system is completely secure.</p>
+<p>Game data on your phone stays on your phone. Data for two-player mode, chat, friends’ status, invites and the town is relayed through the public MQTT brokers only over encrypted connections (WSS/MQTTS, TLS); the public nature of these brokers is described in sections 5 and 6. Connections to Firebase and AdMob are encrypted with TLS. Google sign-in connections are also encrypted with TLS. The servers of these services may be located outside your country, so data may be transferred abroad. No system is completely secure.</p>
 
 <h2 id="en-rights">13. Your rights (KVKK and GDPR)</h2>
 <p>You have the right to learn whether your data is processed, to request information, to request correction or deletion, to object to processing and to lodge a complaint with a supervisory authority. For requests: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. In Türkiye you can apply to the Personal Data Protection Board (KVKK); in the EU/EEA to your local data protection authority.</p>
