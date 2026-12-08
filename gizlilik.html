@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik Politikası – Şehir Kaçağı | Privacy Policy – Sehir Kacagi</title>
+<meta name="robots" content="index,follow">
+<!--
+  Şehir Kaçağı (com.meliobtr.sokakkacagi) gizlilik politikası, 8 Aralık 2026. TASLAK: yayınlanmadı.
+  Stil: Midnight Match gizlilik sayfasından (https://midnight-match-3f424.web.app/gizlilik/) alındı.
+  Posta adresi yok (kullanıcı isteği). Veri iddiaları koddan kontrol edildi (8 Aralık 2026):
+  - Yerel kayıt PlayerPrefs: ad, altın, rekor, karakter, görünüm (ten/saç), kıyafet, dil, ses/müzik, hesap durumu, Google Play Games görünen adı.
+  - İki kişilik mod: genel MQTT sunucuları (shiftr.io, EMQX, HiveMQ; son yedek şifresiz mqtt://…:1883). Gönderilen: oyuncu adı, karakter, kıyafet, görünüm, konum/şerit, skor, altın, hız.
+  - Google Play Games v2: yalnız giriş + görünen ad (yerelde saklanır).
+  - İzinler (launcher release birleşik manifest, 14:14): INTERNET, ACCESS_NETWORK_STATE, com.android.vending.BILLING (şablondan gelen com.unity.purchasing; oyunda satın alma kodu yok), uygulama içi DYNAMIC_RECEIVER izni.
+  - Unity Analytics / Ads / Purchasing / Insights / Cloud Diagnostics: kapalı.
+  Yakında gelecek özellikler (sohbet, PvP, arkadaşlar, sıralama, kasaba) için beyan şimdiden yazıldı; sunucu seçimi (ör. Firebase) henüz kullanıcı kararı bekliyor.
+-->
+<style>
+  :root{--bg:#0f0a1e;--fg:#ece6fa;--mut:#b8abd6;--acc:#e9c46a;--card:#1a1233;--line:#3a2d63}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+  h1{font-size:1.6rem;line-height:1.25;margin:.2em 0 .1em;color:var(--acc)}
+  h2{font-size:1.2rem;margin:2em 0 .4em;color:var(--acc);border-top:1px solid var(--line);padding-top:1em}
+  h3{font-size:1rem;margin:1.2em 0 .2em}
+  p,li{color:var(--fg)} .mut{color:var(--mut);font-size:.9rem}
+  a{color:#9fdcff;word-break:break-word}
+  ul{padding-left:1.2em}
+  nav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0}
+  nav ol{margin:.2em 0;padding-left:1.3em}
+  table{width:100%;border-collapse:collapse;margin:.6em 0;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:left}
+  th{background:var(--card)}
+  .scroll{overflow-x:auto}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .dil{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;margin:4px 6px 4px 0;text-decoration:none}
+  .lang{scroll-margin-top:12px}
+  hr.ayrac{border:0;border-top:3px double var(--acc);margin:4em 0 2em}
+  @media (max-width:480px){body{font-size:15.5px}h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<main>
+
+<p><a class="dil" href="#tr">Türkçe</a> <a class="dil" href="#en">English</a></p>
+
+<!-- ======================= TÜRKÇE ======================= -->
+<section id="tr" class="lang" lang="tr">
+
+<h1>Gizlilik Politikası</h1>
+<p class="mut"><strong>Şehir Kaçağı</strong> (paket adı: com.meliobtr.sokakkacagi)<br>
+Son güncelleme: 8 Aralık 2026</p>
+
+<p>Bu politika, <strong>BTR Studio</strong> (“biz”) tarafından geliştirilen Şehir Kaçağı oyununda hangi verilerin işlendiğini, neden işlendiğini, nerede tutulduğunu ve haklarını açıklar. Oyun 13 yaş ve üzeri oyuncular içindir.</p>
+
+<nav aria-label="İçindekiler">
+<strong>İçindekiler</strong>
+<ol>
+  <li><a href="#tr-kimiz">Veri sorumlusu ve iletişim</a></li>
+  <li><a href="#tr-ozet">Kısaca</a></li>
+  <li><a href="#tr-yerel">Cihazında saklanan veriler</a></li>
+  <li><a href="#tr-giris">Google Play Games ile giriş</a></li>
+  <li><a href="#tr-iki">İki kişilik mod ve genel MQTT sunucuları</a></li>
+  <li><a href="#tr-yakinda">Yakında: sohbet, PvP, arkadaşlar, sıralama, kasaba</a></li>
+  <li><a href="#tr-ucuncu">Üçüncü taraf hizmetler</a></li>
+  <li><a href="#tr-izinler">İzinler, reklam ve satın alma</a></li>
+  <li><a href="#tr-saklama">Saklama süreleri</a></li>
+  <li><a href="#tr-silme">Verilerini silme</a></li>
+  <li><a href="#tr-cocuklar">Çocuklar</a></li>
+  <li><a href="#tr-guvenlik">Güvenlik ve yurt dışına aktarım</a></li>
+  <li><a href="#tr-haklar">Haklarınız (KVKK ve GDPR)</a></li>
+  <li><a href="#tr-degisiklik">Değişiklikler</a></li>
+</ol>
+</nav>
+
+<h2 id="tr-kimiz">1. Veri sorumlusu ve iletişim</h2>
+<p>Veri sorumlusu: <strong>BTR Studio</strong><br>
+İletişim e-postası: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a></p>
+<p>Gizlilik, veri erişimi ve silme talepleri için bu adrese yazabilirsin.</p>
+
+<h2 id="tr-ozet">2. Kısaca</h2>
+<ul>
+  <li>Oyun kendi sunucumuzu kullanmaz. Karakterin, görünümün, altının ve rekorun <strong>yalnızca telefonunda</strong> saklanır.</li>
+  <li>E-posta adresi, telefon numarası, gerçek ad, doğum tarihi, rehber, fotoğraf, mikrofon ya da konum (GPS) <strong>istemeyiz ve toplamayız</strong>.</li>
+  <li><strong>Reklam yok</strong>, <strong>uygulama içi satın alma yok</strong>. Oyunda kendi analiz ya da çökme raporlama aracımız yok.</li>
+  <li>Veriler yalnızca iki durumda telefonundan çıkar: <strong>iki kişilik modu</strong> kullanırsan (oda koduyla) ve isteğe bağlı <strong>Google Play Games ile giriş</strong> yaparsan.</li>
+</ul>
+
+<h2 id="tr-yerel">3. Cihazında saklanan veriler</h2>
+<div class="scroll">
+<table>
+<tr><th>Veri</th><th>Ne için</th></tr>
+<tr><td>Seçtiğin oyuncu adı</td><td>Lobide ve iki kişilik modda seni göstermek. Gerçek adını yazmak zorunda değilsin; yazmamanı öneririz.</td></tr>
+<tr><td>Karakter seçimi (erkek / kadın), ten rengi, saç rengi, saç şekli, kıyafet seçimleri</td><td>Karakterini oluşturmak ve gardırop seçimlerini hatırlamak</td></tr>
+<tr><td>Altın, rekor, seçili harita ve mod</td><td>İlerlemeni korumak</td></tr>
+<tr><td>Dil, ses ve müzik ayarları, ilk açılış akışının tamamlandığı bilgisi</td><td>Ayarlarını hatırlamak</td></tr>
+<tr><td>Hesap durumu (misafir ya da Google Play Games) ve Google Play Games görünen adı</td><td>Ayarlarda hangi hesapla girdiğini göstermek</td></tr>
+</table>
+</div>
+<p>Bu veriler telefonundaki uygulama depolamasında (PlayerPrefs) tutulur ve bize gönderilmez. Uygulamayı kaldırırsan ya da Ayarlar &gt; <strong>İlerlemeyi sıfırla</strong> dersen silinir.</p>
+
+<h2 id="tr-giris">4. Google Play Games ile giriş</h2>
+<ul>
+  <li>Giriş <strong>isteğe bağlıdır</strong>; “Misafir olarak devam et” ile giriş yapmadan oynayabilirsin.</li>
+  <li>Google Play Games ile giriş yaparsan oyun Google’dan yalnızca <strong>oyuncu görünen adını (oyuncu adı)</strong> alır ve telefonunda saklar. E-posta adresini, şifreni ya da Google hesap bilgilerini almayız.</li>
+  <li>Google, Play Games Hizmetleri’ni sunarken kendi gizlilik politikasına göre veri işler (örneğin oyuncu kimliği ve hizmetin çalışması için tanılama verileri). Bkz. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a>.</li>
+  <li>Ayarlar &gt; Hesap bölümünden çıkış yapabilirsin; oyun misafir moduna döner.</li>
+</ul>
+
+<h2 id="tr-iki">5. İki kişilik mod ve genel MQTT sunucuları</h2>
+<p>İki kişilik modda bir oyuncu oda kurar ve 6 haneli bir <strong>oda kodu</strong> alır; diğer oyuncu bu kodla katılır. İki telefon, bizim işletmediğimiz <strong>ücretsiz ve herkese açık MQTT mesaj sunucuları</strong> üzerinden birbirine veri gönderir: <strong>shiftr.io</strong> (public.cloud.shiftr.io), <strong>EMQX</strong> (broker.emqx.io) ve <strong>HiveMQ</strong> (broker.hivemq.com).</p>
+<div class="scroll">
+<table>
+<tr><th>Gönderilen veri</th><th>Ne için</th></tr>
+<tr><td>Oyuncu adı</td><td>Arkadaşının ekranında adını göstermek</td></tr>
+<tr><td>Karakter (erkek/kadın), kıyafet ve görünüm (ten, saç rengi, saç şekli)</td><td>Arkadaşının senin koşucunu aynı görünümle görmesi</td></tr>
+<tr><td>Koşucunun konumu, şeridi ve hareket durumu</td><td>İki koşucuyu eş zamanlı göstermek</td></tr>
+<tr><td>Skor, toplanan altın ve hız</td><td>Tur sonu sonuç ekranı</td></tr>
+<tr><td>Oda durumu (açık / dolu / kapalı) ve rastgele bağlantı kimliği</td><td>Odayı bulmak ve kopmaları anlamak</td></tr>
+</table>
+</div>
+<ul>
+  <li>Bu veriler <strong>arkadaşının telefonuna</strong> ve veriyi ileten <strong>genel MQTT sunucusuna</strong> ulaşır. Bu sunucular herkese açıktır: oda kodunu bilen başka biri aynı konuya abone olup iletilen oyun verisini görebilir. Bu yüzden <strong>gerçek adını kullanma</strong> ve oda kodunu yalnızca oynamak istediğin kişiyle paylaş.</li>
+  <li>Sunucuya bağlanırken <strong>IP adresin</strong> sunucu işletmecisine görünür. IP adresinden yaklaşık konum (şehir/bölge düzeyi) çıkarılabilir. GPS ya da kesin konum toplanmaz.</li>
+  <li>Bağlantı öncelikle şifreli (WSS/MQTTS) kurulur. Şifreli sunuculara ulaşılamazsa oyun son çare olarak <strong>şifresiz</strong> bir yedek bağlantı (MQTT, 1883 portu) kullanabilir; bu durumda iletilen oyun verisi şifrelenmeden taşınır.</li>
+  <li>İki kişilik modu kullanmazsan bu veri aktarımı olmaz.</li>
+</ul>
+
+<h2 id="tr-yakinda">6. Yakında: sohbet, PvP, arkadaşlar, sıralama, kasaba</h2>
+<p>Aşağıdaki özellikler <strong>henüz oyunda yoktur</strong> ve sonraki sürümlerde gelecektir. Geldiklerinde hangi verilerin işleneceğini şimdiden açıklıyoruz; özellikler yayına girmeden önce bu bölümü güncelleyeceğiz.</p>
+<ul>
+  <li><strong>Dünya sohbeti ve fısıltı:</strong> Yazdığın mesajlar, oyuncu adın ve gönderim zamanı sohbeti çalıştırmak ve denetlemek için işlenir. Dünya sohbetindeki mesajları lobideki/kasabadaki diğer oyuncular görür; fısıltıyı yalnızca iki taraf görür. Küfür filtresi, oyuncu engelleme ve şikâyet etme seçenekleri olacak.</li>
+  <li><strong>PvP, kupa ve ranklar:</strong> Kupa sayın, rankın ve maç sonuçların eşleşme ve sıralama için işlenir. Rakip bulunamazsa bilgisayar kontrollü bir rakip (bot) gelir.</li>
+  <li><strong>Arkadaşlar:</strong> Arkadaş listen, arkadaşlık isteklerin ve çevrimiçi durumun işlenir.</li>
+  <li><strong>Sıralama:</strong> Oyuncu adın, kupa sayın ve rankın diğer oyunculara gösterilir.</li>
+  <li><strong>Kasaba:</strong> Karakterinin kasabadaki konumu ve görünümü oradaki diğer oyunculara gösterilir.</li>
+</ul>
+<p>Sohbette, oyuncu adında ya da profilinde gerçek adını, telefon numaranı, adresini ya da başka kişisel bilgini yazma. Çevrimiçi özelliklerin verilerini nerede tutacağımız (örneğin ücretsiz bir bulut veritabanı) henüz kesinleşmedi; kesinleşince bu bölümde yazacağız.</p>
+
+<h2 id="tr-ucuncu">7. Üçüncü taraf hizmetler</h2>
+<ul>
+  <li><strong>Google Play Games Hizmetleri</strong> (yalnızca giriş yaparsan): giriş ve oyuncu görünen adı. <a href="https://policies.google.com/privacy">Google Gizlilik Politikası</a></li>
+  <li><strong>Genel MQTT sunucuları</strong> (yalnızca iki kişilik mod): shiftr.io, EMQX, HiveMQ. Veriyi iki telefon arasında iletirler; sunucu işletmecileri IP adresini ve iletilen oyun verisini görebilir.</li>
+  <li><strong>Google Play:</strong> Oyunu indirmen ve güncellemen Google Play üzerinden olur; Google’ın kendi politikası geçerlidir.</li>
+  <li>Bunların dışında verilerini reklam ya da pazarlama amacıyla satmıyor ve başka şirketlerle paylaşmıyoruz.</li>
+</ul>
+
+<h2 id="tr-izinler">8. İzinler, reklam ve satın alma</h2>
+<ul>
+  <li><strong>İzinler:</strong> internet erişimi ve ağ durumu. Konum, kamera, mikrofon, rehber ya da depolama izni istenmez.</li>
+  <li>Uygulama, Android sisteminin eklediği Google Play faturalandırma (BILLING) iznini içerir; ancak oyunda <strong>satın alma yoktur</strong> ve bu izin kullanılmaz.</li>
+  <li><strong>Reklam yok.</strong> Reklam kimliği kullanılmaz.</li>
+</ul>
+
+<h2 id="tr-saklama">9. Saklama süreleri</h2>
+<div class="scroll">
+<table>
+<tr><th>Veri</th><th>Süre</th></tr>
+<tr><td>Telefonundaki oyun verisi (ad, görünüm, altın, rekor, ayarlar)</td><td>Sen silene, ilerlemeyi sıfırlayana ya da uygulamayı kaldırana kadar</td></tr>
+<tr><td>İki kişilik moddaki oyun verisi</td><td>Bizde saklanmaz. Genel MQTT sunucularındaki kopyalar o sunucuların kendi kurallarına göre tutulur; oda durumu mesajı sunucuda bir süre kalabilir.</td></tr>
+<tr><td>Google Play Games verisi</td><td>Google’ın politikasına göre; bizde saklanmaz</td></tr>
+<tr><td>Bize gönderdiğin destek e-postaları</td><td>Talebini çözmek için gereken süre boyunca</td></tr>
+</table>
+</div>
+
+<h2 id="tr-silme">10. Verilerini silme</h2>
+<div class="box">
+<p>Oyun verilerin telefonunda tutulduğu için kendin silebilirsin:</p>
+<ul>
+  <li>Oyun içinde: sol üstteki <strong>dişli (Ayarlar) &gt; İlerlemeyi sıfırla</strong>.</li>
+  <li>Telefon ayarlarından: <strong>Ayarlar &gt; Uygulamalar &gt; Şehir Kaçağı &gt; Depolama &gt; Verileri temizle</strong>, ya da uygulamayı kaldır.</li>
+</ul>
+<p>Hesabınla ilgili bir talebin olursa <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yazabilirsin. Google Play Games profilindeki verileri Google hesabından ya da Play Games uygulamasından yönetebilirsin.</p>
+</div>
+
+<h2 id="tr-cocuklar">11. Çocuklar</h2>
+<p>Oyun <strong>13 yaş ve üzeri</strong> oyuncular içindir ve çocuklara yönelik değildir. <strong>Doğum tarihini ya da yaşını toplamayız.</strong> 13 yaşından küçük bir çocuğa ait kişisel veri aldığımızı öğrenirsek bu veriyi sileriz. Ebeveynsen ve çocuğunun oynadığını düşünüyorsan <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a> adresine yaz. Bazı ülkelerde dijital rıza yaşı 13’ten yüksektir; o ülkelerde ebeveyn izni gerekir.</p>
+
+<h2 id="tr-guvenlik">12. Güvenlik ve yurt dışına aktarım</h2>
+<p>Oyun verilerinin çoğu telefonundan çıkmaz. İki kişilik modda veriler öncelikle şifreli bağlantıyla (WSS/MQTTS) iletilir; bölüm 5’te anlatılan şifresiz yedek bağlantı ve herkese açık sunucu durumu orada açıklanmıştır. Google Play Games bağlantıları Google tarafından şifrelenir. Bu hizmetlerin sunucuları Türkiye dışında olabilir; bu nedenle verilerin yurt dışına aktarılması söz konusu olabilir. Hiçbir sistem tamamen güvenli değildir.</p>
+
+<h2 id="tr-haklar">13. Haklarınız (KVKK m.11 ve GDPR)</h2>
+<p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltme, silme, işlemeye itiraz etme ve bir denetim makamına şikâyet etme haklarına sahipsin. Talepler için: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. Türkiye’de KVKK kapsamında Kişisel Verileri Koruma Kurulu’na, AB/AEA’da yerel veri koruma makamına başvurabilirsin.</p>
+
+<h2 id="tr-degisiklik">14. Değişiklikler</h2>
+<p>Bu politikayı güncelleyebiliriz; özellikle sohbet, PvP, arkadaşlar, sıralama ve kasaba özellikleri eklendiğinde güncelleyeceğiz. Sayfanın üstündeki “Son güncelleme” tarihi değişir. Güncel sürüm her zaman bu adrestedir.</p>
+
+<p class="mut">Şehir Kaçağı · BTR Studio · <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a></p>
+</section>
+
+<hr class="ayrac">
+
+<!-- ======================= ENGLISH ======================= -->
+<section id="en" class="lang" lang="en">
+
+<h1>Privacy Policy</h1>
+<p class="mut"><strong>Şehir Kaçağı</strong> (Sehir Kacagi, package name: com.meliobtr.sokakkacagi)<br>
+Last updated: 8 December 2026</p>
+
+<p>This policy explains which data is processed in the game Şehir Kaçağı, developed by <strong>BTR Studio</strong> (“we”), why it is processed, where it is stored and what your rights are. The game is intended for players aged 13 and over.</p>
+
+<nav aria-label="Contents">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#en-who">Controller and contact</a></li>
+  <li><a href="#en-short">In short</a></li>
+  <li><a href="#en-local">Data stored on your device</a></li>
+  <li><a href="#en-signin">Google Play Games sign-in</a></li>
+  <li><a href="#en-two">Two-player mode and public MQTT brokers</a></li>
+  <li><a href="#en-soon">Coming soon: chat, PvP, friends, leaderboard, town</a></li>
+  <li><a href="#en-third">Third-party services</a></li>
+  <li><a href="#en-perm">Permissions, ads and purchases</a></li>
+  <li><a href="#en-retain">Retention</a></li>
+  <li><a href="#en-delete">Deleting your data</a></li>
+  <li><a href="#en-children">Children</a></li>
+  <li><a href="#en-security">Security and international transfers</a></li>
+  <li><a href="#en-rights">Your rights (KVKK and GDPR)</a></li>
+  <li><a href="#en-changes">Changes</a></li>
+</ol>
+</nav>
+
+<h2 id="en-who">1. Controller and contact</h2>
+<p>Data controller: <strong>BTR Studio</strong><br>
+Contact e-mail: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a></p>
+<p>You can write to this address for privacy, data access and deletion requests.</p>
+
+<h2 id="en-short">2. In short</h2>
+<ul>
+  <li>The game does not use a server of our own. Your character, appearance, coins and best score are stored <strong>only on your phone</strong>.</li>
+  <li>We <strong>do not ask for or collect</strong> your e-mail address, phone number, real name, date of birth, contacts, photos, microphone or location (GPS).</li>
+  <li><strong>No ads</strong>, <strong>no in-app purchases</strong>. The game contains no analytics or crash-reporting tool of our own.</li>
+  <li>Data leaves your phone only in two cases: when you use <strong>two-player mode</strong> (with a room code), and when you choose the optional <strong>Google Play Games sign-in</strong>.</li>
+</ul>
+
+<h2 id="en-local">3. Data stored on your device</h2>
+<div class="scroll">
+<table>
+<tr><th>Data</th><th>Purpose</th></tr>
+<tr><td>The player name you choose</td><td>To show you in the lobby and in two-player mode. You do not have to use your real name, and we recommend that you don’t.</td></tr>
+<tr><td>Character choice (male / female), skin tone, hair colour, hairstyle, outfit choices</td><td>To create your character and remember your wardrobe choices</td></tr>
+<tr><td>Coins, best score, selected map and mode</td><td>To keep your progress</td></tr>
+<tr><td>Language, sound and music settings, whether the first-launch flow was completed</td><td>To remember your settings</td></tr>
+<tr><td>Account state (guest or Google Play Games) and your Google Play Games display name</td><td>To show in Settings which account you are signed in with</td></tr>
+</table>
+</div>
+<p>This data is kept in the app storage on your phone (PlayerPrefs) and is not sent to us. It is deleted if you uninstall the app or use Settings &gt; <strong>Reset progress</strong>.</p>
+
+<h2 id="en-signin">4. Google Play Games sign-in</h2>
+<ul>
+  <li>Sign-in is <strong>optional</strong>; you can play without signing in by choosing “Continue as guest”.</li>
+  <li>If you sign in with Google Play Games, the game receives only your <strong>player display name (gamer name)</strong> from Google and stores it on your phone. We do not receive your e-mail address, password or Google account details.</li>
+  <li>Google processes data under its own privacy policy when providing Play Games Services (for example your player ID and diagnostics for operating the service). See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li>You can sign out under Settings &gt; Account; the game then returns to guest mode.</li>
+</ul>
+
+<h2 id="en-two">5. Two-player mode and public MQTT brokers</h2>
+<p>In two-player mode one player creates a room and receives a 6-character <strong>room code</strong>; the other player joins with that code. The two phones exchange data through <strong>free, public MQTT message brokers</strong> that we do not operate: <strong>shiftr.io</strong> (public.cloud.shiftr.io), <strong>EMQX</strong> (broker.emqx.io) and <strong>HiveMQ</strong> (broker.hivemq.com).</p>
+<div class="scroll">
+<table>
+<tr><th>Data sent</th><th>Purpose</th></tr>
+<tr><td>Player name</td><td>To show your name on your friend’s screen</td></tr>
+<tr><td>Character (male/female), outfit and appearance (skin tone, hair colour, hairstyle)</td><td>So your friend sees your runner with the same look</td></tr>
+<tr><td>Runner position, lane and movement state</td><td>To show both runners in sync</td></tr>
+<tr><td>Score, collected coins and speed</td><td>End-of-round results screen</td></tr>
+<tr><td>Room state (open / full / closed) and a random connection ID</td><td>To find the room and detect disconnects</td></tr>
+</table>
+</div>
+<ul>
+  <li>This data reaches <strong>your friend’s phone</strong> and the <strong>public MQTT broker</strong> relaying it. These brokers are public: anyone who knows the room code could subscribe to the same topic and see the game data being relayed. Please <strong>do not use your real name</strong> and share the room code only with the person you want to play with.</li>
+  <li>When connecting to a broker, your <strong>IP address</strong> is visible to the broker operator. An approximate location (city/region level) can be derived from an IP address. No GPS or precise location is collected.</li>
+  <li>The connection is made over encrypted channels (WSS/MQTTS) first. If the encrypted brokers cannot be reached, the game may use an <strong>unencrypted</strong> fallback connection (MQTT, port 1883) as a last resort; in that case the relayed game data travels unencrypted.</li>
+  <li>If you do not use two-player mode, this transfer does not happen.</li>
+</ul>
+
+<h2 id="en-soon">6. Coming soon: chat, PvP, friends, leaderboard, town</h2>
+<p>The features below are <strong>not in the game yet</strong> and will arrive in later versions. We describe in advance which data they will process; we will update this section before they launch.</p>
+<ul>
+  <li><strong>World chat and whispers:</strong> Your messages, your player name and the time sent are processed to run and moderate the chat. Messages in world chat are visible to other players in the lobby/town; whispers are visible only to the two participants. A profanity filter and options to block and report players will be included.</li>
+  <li><strong>PvP, trophies and ranks:</strong> Your trophy count, rank and match results are processed for matchmaking and the leaderboard. If no opponent is found, a computer-controlled opponent (bot) is used.</li>
+  <li><strong>Friends:</strong> Your friend list, friend requests and online status are processed.</li>
+  <li><strong>Leaderboard:</strong> Your player name, trophy count and rank are shown to other players.</li>
+  <li><strong>Town:</strong> Your character’s position and appearance in the town are shown to other players there.</li>
+</ul>
+<p>Do not write your real name, phone number, address or other personal information in chat, in your player name or in your profile. Where the online features’ data will be stored (for example a free cloud database) is not decided yet; we will state it here once it is.</p>
+
+<h2 id="en-third">7. Third-party services</h2>
+<ul>
+  <li><strong>Google Play Games Services</strong> (only if you sign in): sign-in and player display name. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+  <li><strong>Public MQTT brokers</strong> (only in two-player mode): shiftr.io, EMQX, HiveMQ. They relay data between the two phones; the broker operators can see your IP address and the relayed game data.</li>
+  <li><strong>Google Play:</strong> Downloading and updating the game happens through Google Play; Google’s own policy applies.</li>
+  <li>Apart from these, we do not sell your data or share it with other companies for advertising or marketing.</li>
+</ul>
+
+<h2 id="en-perm">8. Permissions, ads and purchases</h2>
+<ul>
+  <li><strong>Permissions:</strong> internet access and network state. No location, camera, microphone, contacts or storage permission is requested.</li>
+  <li>The app includes the Google Play Billing (BILLING) permission added by the Android build system; however, the game has <strong>no purchases</strong> and this permission is not used.</li>
+  <li><strong>No ads.</strong> The advertising ID is not used.</li>
+</ul>
+
+<h2 id="en-retain">9. Retention</h2>
+<div class="scroll">
+<table>
+<tr><th>Data</th><th>Period</th></tr>
+<tr><td>Game data on your phone (name, appearance, coins, best score, settings)</td><td>Until you delete it, reset progress or uninstall the app</td></tr>
+<tr><td>Game data in two-player mode</td><td>Not stored by us. Copies on the public MQTT brokers are kept according to those brokers’ own rules; the room-state message may remain on the broker for some time.</td></tr>
+<tr><td>Google Play Games data</td><td>According to Google’s policy; not stored by us</td></tr>
+<tr><td>Support e-mails you send us</td><td>For as long as needed to resolve your request</td></tr>
+</table>
+</div>
+
+<h2 id="en-delete">10. Deleting your data</h2>
+<div class="box">
+<p>Because your game data is stored on your phone, you can delete it yourself:</p>
+<ul>
+  <li>In the game: <strong>gear icon (Settings, top left) &gt; Reset progress</strong>.</li>
+  <li>In phone settings: <strong>Settings &gt; Apps &gt; Şehir Kaçağı &gt; Storage &gt; Clear data</strong>, or uninstall the app.</li>
+</ul>
+<p>For any request about your account, write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. You can manage data in your Google Play Games profile from your Google account or the Play Games app.</p>
+</div>
+
+<h2 id="en-children">11. Children</h2>
+<p>The game is intended for players aged <strong>13 and over</strong> and is not directed at children. <strong>We do not collect your date of birth or age.</strong> If we learn that we have received personal data of a child under 13, we will delete it. If you are a parent and think your child is playing, write to <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. In some countries the age of digital consent is higher than 13; in those countries parental permission is required.</p>
+
+<h2 id="en-security">12. Security and international transfers</h2>
+<p>Most game data never leaves your phone. In two-player mode data is relayed over encrypted connections (WSS/MQTTS) first; the unencrypted fallback and the public nature of the brokers are described in section 5. Google Play Games connections are encrypted by Google. The servers of these services may be located outside your country, so data may be transferred abroad. No system is completely secure.</p>
+
+<h2 id="en-rights">13. Your rights (KVKK and GDPR)</h2>
+<p>You have the right to learn whether your data is processed, to request information, to request correction or deletion, to object to processing and to lodge a complaint with a supervisory authority. For requests: <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a>. In Türkiye you can apply to the Personal Data Protection Board (KVKK); in the EU/EEA to your local data protection authority.</p>
+
+<h2 id="en-changes">14. Changes</h2>
+<p>We may update this policy, in particular when chat, PvP, friends, leaderboard and town features are added. The “Last updated” date at the top of the page will change. The current version is always at this address.</p>
+
+<p class="mut">Şehir Kaçağı · BTR Studio · <a href="mailto:karanlikkare0@gmail.com">karanlikkare0@gmail.com</a></p>
+</section>
+
+</main>
+</body>
+</html>
